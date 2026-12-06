@@ -1,0 +1,1451 @@
+* 1. iera117: иерархия с уровнями, без оценок (пост 10:33/10:45)
+*    корпус(2) -> мотор(1), руль(3); мотор(1) -> поршень(4)
+.SUBCKT IERA117 KORPUS MOTOR RUL PORSHEN
+L1 KORPUS MOTOR level=1 contacts=2
+L2 KORPUS RUL level=1 contacts=1
+L3 MOTOR PORSHEN level=2 contacts=1
+.ENDS IERA117
+
+* 2. iera119: без уровней, без оценок
+.SUBCKT IERA119 VADIM KOLYA SERGEY OLGA
+L1 KOLYA VADIM dir=l
+L2 VADIM SERGEY dir=r
+L3 SERGEY OLGA dir=r
+.ENDS IERA119
+
+* 3. iera121: с весами c1(км) c2(время) c3(стоимость) c4(переход к ж/д)
+.SUBCKT IERA121 SAMARA MOSKVA OREL TULA
+L1 SAMARA MOSKVA c1=3 c2=0 c3=0 c4=0
+L2 MOSKVA OREL c1=2 c2=0 c3=0 c4=0
+L3 MOSKVA TULA c1=5 c2=0 c3=0 c4=0
+L4 OREL TULA c1=4 c2=0 c3=0 c4=0
+.ENDS IERA121
+
+* 4. Морфологическая иерархия слова: 1=приставка 2=корень 3=суффикс 4=окончание
+*    пример: при-порош-енн-ая = 111 222222 333 4
+.SUBCKT IERA_SLOVO PRISTAVKA KOREN SUFFIKS OKONCHANIE
+L1 PRISTAVKA KOREN pos=1
+L2 KOREN SUFFIKS pos=2
+L3 SUFFIKS OKONCHANIE pos=3
+.ENDS IERA_SLOVO
+
+* 5. Ипостаси Бога (пост 13:56)
+.SUBCKT IERA_BOG BOG OTEC SIN SVYATOY_DUH
+L1 BOG OTEC num=1
+L2 BOG SIN num=2
+L3 BOG SVYATOY_DUH num=3
+.ENDS IERA_BOG
+
+* 6. Онтологическая пирамида (13:56): каждый уровень — «X существует ->
+*    множество X -> X есть часть Y»; определения — в атрибуте def
+.SUBCKT IERA_ONTOLOGIYA BOG MIR OBIEKT MNOZHESTVO HARAKTERISTIKA SVYAZ OPTIMUM BLAGOPOLUCHIE ISTINA FAKT ZNANIE VOSPRIYATIE PRAVDA SMYSL TEKST BIBLIYA
+L1 BOG MIR def="mir = vse obiekty krome Boga"
+L2 MIR OBIEKT
+L3 OBIEKT MNOZHESTVO
+L4 MNOZHESTVO HARAKTERISTIKA
+L5 HARAKTERISTIKA SVYAZ
+L6 SVYAZ OPTIMUM
+L7 OPTIMUM BLAGOPOLUCHIE
+L8 BLAGOPOLUCHIE ISTINA def="istina = variant smysla teksta"
+L9 ISTINA FAKT def="istinniy fakt = blago"
+L10 FAKT ZNANIE
+L11 ZNANIE VOSPRIYATIE def="vospriyatie = mnozhestvo uznannih faktov"
+L12 VOSPRIYATIE PRAVDA def="pravda = vospriyatie istinnih faktov"
+L13 PRAVDA SMYSL
+L14 SMYSL TEKST
+L15 TEKST BIBLIYA
+X1 BOG OTEC SIN SVYATOY_DUH IERA_BOG
+.ENDS IERA_ONTOLOGIYA
+
+* 7. Контуры информационной базы (10:39): приоритет падает с номером,
+*    7-й контур — вредное, удаляется; новая инфа стартует в K4
+.SUBCKT IERA_KONTURY K1 K2 K3 K4 K5 K6 K7
+L1 K1 K2 pr=1
+L2 K2 K3 pr=2
+L3 K3 K4 pr=3
+L4 K4 K5 pr=4
+L5 K5 K6 pr=5
+L6 K6 K7 pr=6
+L7 K7 GROUND pr=7 desc="vrednaya - udalyaetsya"
+.ENDS IERA_KONTURY
+
+* 8. Восемь уровней анализа txt (10:39)
+.SUBCKT IERA_UROVNI_TXT U1 U2 U3 U4 U5 U6 U7 U8
+L1 U1 U2 desc="obiekt i znaki prepinaniya"
+L2 U2 U3 desc="cifry i yazykovye gruppy"
+L3 U3 U4 desc="pervichnye leksemy"
+L4 U4 U5 desc="pervichnye korni"
+L5 U5 U6 desc="tipy slov"
+L6 U6 U7 desc="ispravlenie oshibok"
+L7 U7 U8 desc="uborka shuma"
+L8 U8 TOP desc="zapolnenie obiektov dannymi"
+.ENDS IERA_UROVNI_TXT
+
+* 9. План баз внешних объектов, уровни сложности 1..22 (13:57)
+.SUBCKT IERA_PLAN_BAZ B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22
+L1 B1 B2 desc="Bibliya (krome Apokalipsisa)"
+L2 B2 B3 desc="zhitiya syyatitelej Rostovskogo"
+L3 B3 B4 desc="oproverzhenie ateizma"
+L4 B4 B5 desc="oproverzhenie lozhnyh religij"
+L5 B5 B6 desc="tehnika ataki i zashchity"
+L6 B6 B7 desc="oproverzhenie evolyucii"
+L7 B7 B8 desc="tehnika sozdaniya IR"
+L8 B8 B9 desc="programmirovanie"
+L9 B9 B10 desc="matematika i kriptografiya"
+L10 B10 B11 desc="yazyk Si"
+L11 B11 B12 desc="zhelezo"
+L12 B12 B13 desc="Si/C++/asm x86/Java"
+L13 B13 B14 desc="moral"
+L14 B14 B15 desc="formaty fajlov"
+L15 B15 B16 desc="protokoly interneta"
+L16 B16 B17 desc="rabota na Windows"
+L17 B17 B18 desc="tomskaya p2p set"
+L18 B18 B19 desc="administrirovanie i haking"
+L19 B19 B20 desc="slovari i entsiklopedii"
+L20 B20 B21 desc="uchebniki"
+L21 B21 B22 desc="operatsionnye sistemy"
+L22 B22 STOP desc="biometriya i proshlye dela"
+.ENDS IERA_PLAN_BAZ
+
+* 10. Версии АС 2..14 (13:57)
+.SUBCKT IERA_VERSIYA_AS V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14
+L1 V2 V3 desc="bystrodejstvie"
+L2 V3 V4 desc="bystrodejstvie"
+L3 V4 V5 desc="bystrodejstvie"
+L4 V5 V6 desc="moral - ne nanosit vred"
+L5 V6 V7 desc="protokoly, DVD/fleshka, Windows"
+L6 V7 V8 desc="imitaciya polzovatelya"
+L7 V8 V9 desc="skachivalka p2p"
+L8 V9 V10 desc="zashchishchennaya"
+L9 V10 V11 desc="zashchishchennaya"
+L10 V11 V12 desc="sovershennaya"
+L11 V12 V13 desc="biometriya avtora"
+L12 V13 V14 desc="massovoe rasprostranenie"
+L13 V14 STOP
+.ENDS IERA_VERSIYA_AS
+
+* 11. Однотипные буквы (10:45) — 12 групп для коррекции опечаток
+.SUBCKT IERA_BUKVY G_PAIRS C S G K H ZH SH SCH Yo E I O A0 O0 JO YO D T Z S0 V F B P TV MYAG I0 Y0
+P1 G_PAIRS C S
+P2 G_PAIRS G K H
+P3 G_PAIRS ZH SCH SH
+P4 G_PAIRS Yo E I O
+P5 G_PAIRS A0 O0
+P6 G_PAIRS JO YO
+P7 G_PAIRS D T
+P8 G_PAIRS Z S0
+P9 G_PAIRS V F
+P10 G_PAIRS B P
+P11 G_PAIRS TV MYAG
+P12 G_PAIRS I0 Y0
+.ENDS IERA_BUKVY
+
+* 12. Иерархия глаголов купца (10:35): 2000..2007 по временам
+.SUBCKT IERA_GLAGOLY_KUPCA SYS T2000 T2001 T2002 T2003 T2004 T2005 T2006 T2007
+L1 SYS T2000 form="proshedshee"
+L2 SYS T2001 form="nastoyaschee"
+L3 SYS T2002 form="planiruet1"
+L4 SYS T2003 form="planiruet2"
+L5 SYS T2004 form="buduschee"
+L6 SYS T2005 form="obycno"
+L7 SYS T2006 form="mozhet1"
+L8 SYS T2007 form="mozhet2"
+.ENDS IERA_GLAGOLY_KUPCA
+
+* 13. Иерархия авторитета, часть 2 (19:28-19:29): учёные-христиане по областям.
+*     Это продолжение списка из поста 19:17 (Ломоносов..Таунс) — единый аргумент
+*     «наука и религия — сёстры». Структура: область -> свидетель.
+*     Ссылки на источники внутри постов Власкин даёт сам (attr=src).
+.SUBCKT IERA_UCENYE VERI GROUP1 GROUP2 GROUP3 GROUP4 GROUP5 GROUP6 GROUP7 GROUP8
+
+* --- физика и электродинамика ---
+L1 GROUP1 BEKKARIA   desc="elektr. soprotivlenie, abbat, prof. Turina"
+L1 GROUP1 NOLLE      desc="elektroskop, osmos; abbat monast. Grand"
+L1 GROUP1 GALVANI    desc="zhivotnoe elektrichestvo; biograf Alibert"
+L1 GROUP1 STOKS      desc="teorema Stoksa"
+L1 GROUP1 BRAGG      desc="Nobel 1915, kristallograf; starosta tserkvi"
+L1 GROUP1 FRANK      desc="Nobel po fizike; agnostik -> RPTs"
+L1 GROUP1 BOGOLYUBOV desc="Nobel-klass, MIAN; 'veruyushchiy khristianin'"
+L1 GROUP1 MOPERTYUI  desc="printsip naimenshego deystviya"
+L1 GROUP1 REYLEY     desc="Nobel, kolebaniya, rasseyanie sveta"
+L1 GROUP1 REYNOLDS   desc="turbulentnost"
+L1 GROUP1 DZHINS     desc="zakon Releya-Dzhinsa; 'osnova - soznanie'"
+L1 GROUP1 EDDISON    desc="1093 patentov; 'Bog dokazuem khimicheski'"
+L1 GROUP1 FLEMING_JA desc="pravila levoi/pravoi ruki, lampa Fleminga"
+
+* --- химия ---
+L2 GROUP2 LAVUAZIE   desc="osnovopolozhnik sovrem. khimii, katolik"
+L2 GROUP2 DUMA       desc="organ. khimiya, metod Diuma"
+L2 GROUP2 RAMZAI     desc="Nobel, argon/kripton/ksenon/neon"
+L2 GROUP2 SMOLLI     desc="Nobel 1996, fullereny; starozemelnyi kreatsionist"
+L2 GROUP2 DEVI       desc="elektrokhimiya; 'poslednie dni estestvoispytatelya'"
+L2 GROUP2 BOYL       desc="zakon Boylya-Mariotta; finansir. Bibliyu na irlandskom"
+L2 GROUP2 MARIOTT    desc="rymo-katolich. svyashchennik"
+L2 GROUP2 LIBIKH     desc="agrokhimiya"
+L2 GROUP2 MENDELEEV  desc="'troitsa: veshchestvo, sila, dukh' - Zavetnye mysli"
+
+* --- астрономия и космология ---
+L3 GROUP3 KOPERNIK   desc="kanonik Fromborka; geliotsentrizm"
+L3 GROUP3 GALILEI    desc="'inertiya, svobodnoe padenie'"
+L3 GROUP3 KEPLER     desc="zakony Keplera"
+L3 GROUP3 LEMETR     desc="teoriya rasshiryayushcheisya Vselennoi; svyashchennik"
+L3 GROUP3 GERSHEL    desc="Uran; 'nenabozhnyi astronom - sumasshedshii'"
+L3 GROUP3 SEKKI      desc="otets astrofiziki; monakh-iezuit"
+L3 GROUP3 FLAMMARION desc="Luna, dvoinye zvezdy"
+L3 GROUP3 FON_BRAUN  desc="vernonatec; Apollo/Saturn"
+
+* --- математика и логика ---
+L4 GROUP4 DYUGEM     desc="termodinamika, Gibbs-Dyugem; katolik"
+L4 GROUP4 OTRED      desc="logarifm. lineika; anglikan. svyashchennik"
+L4 GROUP4 BOLTSANO   desc="posledovatelnost, teorema Boltsano-Veierstrassa; katol. sviashch."
+L4 GROUP4 TEYLOR     desc="ryad Teilora"
+L4 GROUP4 VENN       desc="diagrammy Venna, chastotnaya veroyatnost; svyashchennik"
+L4 GROUP4 GEDEL      desc="teorema o nepolnote; lyuteranin"
+L4 GROUP4 SHAFAREVICH desc="priznanie: 'bya russkim, veruya v Boga, - pravoslavnyi'"
+L4 GROUP4 LEIBNITS   desc="analiz, binarnaya sistema; 'svet razuma - dar Bozhii'"
+L4 GROUP4 EULER      desc="'Bibliya nichego ne teryaet... kak geometriya'"
+L4 GROUP4 GAUSS      desc="Princeps mathematicorum; deist, veril v bessmertie"
+L4 GROUP4 KOSHI      desc="predel, neprepyvnost, analit. funktsii; katolik"
+L4 GROUP4 KOEN       desc="'sistema RNK-DNK... polenika... prekratilas'"
+
+* --- вычислительная техника и программирование ---
+L5 GROUP5 BEBBIDZH   desc="'dedushka' vychisl. tekhniki; Bridgewater Treatise"
+L5 GROUP5 KNUT       desc="Iskusstvo programmirovaniya, TeX"
+L5 GROUP5 UALL       desc="Perl; perevod Biblii"
+
+* --- связь и изобретательство ---
+L6 GROUP6 MARKONI    desc="radiosvyaz; 'YA gorzhus, chto khristianin'"
+L6 GROUP6 POPOV      desc="radiopriemnik; dukhovnoe uchilishche i seminariya"
+L6 GROUP6 MORZE      desc="telegraf; 'Chudny dela tvoi, Gospodi!' - 1-oe soobshchenie"
+L6 GROUP6 ZVORYKIN   desc="televidenie; peredal izobrazhenie kresta"
+L6 GROUP6 STIRLING   desc="dvigatel Stirlinga; sviashchennik"
+
+* --- авиация, ракеты, космос ---
+L7 GROUP7 FLORENSKY  desc="karbolit, poluprovodniki; pravosl. sviashchennik"
+L7 GROUP7 SIKORSKY   desc="vertolyot; bogoslovskie sochineniya"
+L7 GROUP7 POLIKARPOV desc="U-2, I-16; nosil krestik"
+L7 GROUP7 KOROLEV    desc="'On i sam schital, chto emu Gospod pomog'"
+L7 GROUP7 RAUSHENBACH desc="sintez logicheskogo i vnelogicheskogo poznaniya"
+L7 GROUP7 KURCHATOV  desc="perod ispytaniyami - Novodevichii monastyr"
+
+* --- медицина ---
+L8 GROUP8 PIROGOV   desc="khirurgiya; 'nikto ne dodumalsya do chistoty khrist'"
+L8 GROUP8 FLEMING_A  desc="penitsillin; 'chest i slava Bogu'"
+L8 GROUP8 ROSS       desc="malyariya, Anopheles; stikhi v dnevnik"
+L8 GROUP8 FILATOV    desc="peresadka rogovitsy; pis'ma svt. Luke"
+L8 GROUP8 VOINO-YASENETSKII desc="arhiepiskop Luka; kanonizirovan"
+L8 GROUP8 MURRAY     desc="Nobel 1990, transplantologiya; katolik"
+X1 VERI GROUP1 IERA_FIZIKA
+X2 VERI GROUP2 IERA_KHIMIYA
+X3 VERI GROUP3 IERA_ASTRONOMIYA
+X4 VERI GROUP4 IERA_MATEMATIKA
+X5 VERI GROUP5 IERA_VYCHISLENIE
+X6 VERI GROUP6 IERA_SVYAZ
+X7 VERI GROUP7 IERA_AVIATSIA
+X8 VERI GROUP8 IERA_MEDITSINA
+.ENDS IERA_UCENYE
+
+* 14. Личные задачи автора (20:43): 4 приоритета на момент поста.
+*     Заметьте: «нейтрализовать опасность от чужого ИР» стоит выше
+*     «передать свои знания» — страх опережения ключевой в его мотивации.
+.SUBCKT IERA_ZADACHI_AVTORA TASK
+L1 TASK SKUCHA       desc="razveyat skuku, naidya sobesednikov"
+L2 TASK ZNAKOMSTVA   desc="zavyazat znakomstva"
+L3 TASK NEYTRALIZAT  desc="neytralizovat opasnost ot chuzhogo IR"
+L4 TASK PEREDAT      desc="peredat znaniya dlya bezopasnogo IR"
+.ENDS IERA_ZADACHI_AVTORA
+
+* 15. Определение ИР (09.03 7:49): возражение против тезиса
+*     «самосохранение + экспансия» как базовых свойств.
+*     Контрпримеры Власкина: samonavodyashchayasya torpeda (0 samosokhraneniya),
+*     samurai (osoznannaya smert radi zadachi). Его вывод: IR = reshenie zadachi.
+.SUBCKT IERA_OPREDELENIE_IR IR ZADACHA PLANIROVANIE SOZNANIE SAMOSOKHRANENIE EKSPANSIYA
+L1 IR ZADACHA   def="IR = reshenie postavlennoi zadachi, prezhde vsego"
+L2 ZADACHA PLANIROVANIE desc="na nekot. urovne slozhnosti v reshenie vhodyat planiruemye deystviya"
+L3 PLANIROVANIE SOZNANIE desc="zatem IR nachinaet samoosoznavat sebya kak lichnost'"
+L4 IR SAMOSOKHRANENIE desc="otritsaet: torpeda i samurai - ne samosokhranenie"
+L5 IR EKSPANSIYA desc="otritsaet kak obyazatelnoe svoystvo"
+.ENDS IERA_OPREDELENIE_IR
+
+
+* 15а. Второе определение ИР (09.03.15 5:25): «эвристика 21 слова» —
+*      самоопределение ИР, сжатое до двух строк. Стыкуется с блоком 15:
+*      там ИР = решение задачи, здесь та же мысль, но с разделением
+*      на стратегию (решение) и тактику (понимание задачи и пути).
+.SUBCKT IERA_IR_STRATEGIYA IR_STRATEGY IR_TAKTICS
+L1 IR_STRATEGY RESHENIE desc="strategiya = reshenie zadachi"
+L2 IR_TAKTICS PONIMANIE desc="taktika = ponimanie zadachi i puti resheniya"
+L3 RESHENIE PONIMANIE def="IR = strategiya i taktika; chto i bylo opisano"
+L4 IR_STRATEGY ZADACHA def="uspeshno szhato do 21 slova, 09.03.15 5:25"
+.ENDS IERA_IR_STRATEGIYA
+
+* 16. Аргументы «молодой Земли» (09.03.15 8:46): верхние оценки возраста
+*     по геохимии и астрономии. Источники Власкина: Тейлор «Сотворение»
+*     (СПб., 1994), Моррис «Библейские основания современной науки» (1995).
+*     Это узел B6 плана IERA_PLAN_BAZ (блок 9).
+.SUBCKT IERA_MOL_ZEMLYA MZ UNIVERSE EARTH E_OSADOK E_VYMIV E_UROVEN E_REKI
+L1 MZ UNIVERSE
+L1 MZ EARTH
+L2 UNIVERSE U_GALAKTIKI val="10 mln let" desc="smeshenie liniy galaktik"
+L2 UNIVERSE U_GAZ      val="60 mln let" desc="rasshiryayushchiysya mezhzvezdnyy gaz"
+L2 UNIVERSE U_KOMETY   val="1 mln let"  desc="raspad komet bolshogo perioda obrashcheniya"
+L2 EARTH E_OSADOK
+L2 EARTH E_VYMIV
+L2 EARTH E_UROVEN
+L2 EARTH E_REKI
+L3 E_OSADOK O_SEDOK val="30 mln let" desc="vynos osadka rekami v okean"
+L3 E_VYMIV V_NATRIY val="32 mln let"
+L3 E_VYMIV V_XLOR   val="1 mln let"
+L3 E_VYMIV V_KALCIY val="12 mln let"
+L3 E_UROVEN R_KARBONATY val="0.1 mln let"
+L3 E_UROVEN R_SULFATY   val="10 mln let"
+L3 E_UROVEN R_XLOR      val="164 mln let"
+L3 E_UROVEN R_KALCIY    val="1 mln let"
+L3 E_UROVEN R_URAN      val="1.26 mln let"
+L3 E_REKI RV_NATRIY    val="260 mln let"
+L3 E_REKI RV_NIKEL     val="9 tys let"
+L3 E_REKI RV_MAGNIY    val="46 mln let"
+L3 E_REKI RV_KREMNIY   val="8 tys let"
+L3 E_REKI RV_KALIY     val="11 mln let"
+L3 E_REKI RV_MED       val="50 tys let"
+L3 E_REKI RV_ZOLOTO    val="560 tys let"
+L3 E_REKI RV_SEREVRO   val="2.1 mln let"
+L3 E_REKI RV_RUT       val="42 tys let"
+L3 E_REKI RV_SVINEC    val="2 tys let"
+L3 E_REKI RV_OLOVO     val="100 tys let"
+L3 E_REKI RV_ALUMINIY  val="100 let"
+L3 E_REKI RV_LITIY     val="20 mln let"
+L3 E_REKI RV_TITAN     val="160 let"
+L3 E_REKI RV_XROM      val="350 let"
+L3 E_REKI RV_MARGANEC  val="1400 let"
+L3 E_REKI RV_ZHELEZO   val="140 let"
+L3 E_REKI RV_KOBALT    val="18 tys let"
+L3 E_REKI RV_CINK      val="180 tys let"
+L3 E_REKI RV_RUBIDIY   val="270 tys let"
+L3 E_REKI RV_STRONCIY  val="19 mln let"
+L3 E_REKI RV_VISMUT    val="45 tys let"
+L3 E_REKI RV_TORIY     val="350 let"
+L3 E_REKI RV_SURMA     val="350 tys let"
+L3 E_REKI RV_VOLFRAM   val="1 tys let"
+L3 E_REKI RV_BARIY     val="84 tys let"
+L3 E_REKI RV_MOLIBDEN  val="500 tys let"
+.ENDS IERA_MOL_ZEMLYA
+
+* 17. Критика радиоуглеродного метода (09.03.15 8:46; источники:
+*     Хэм/Снеллинг/Вилэнд «Книга ответов», 1993).
+.SUBCKT IERA_C14 CR PRIMERI RAVNOVESIE MAGNIT LIBBY
+L1 CR PRIMERI
+L1 CR RAVNOVESIE
+L1 CR MAGNIT
+L1 CR LIBBY
+L2 PRIMERI P_TULEN   val="1300 let"    desc="tolko chto ubityy tyulen"
+L2 PRIMERI P_MOLLUSK val="2300 let"    desc="rakowina zhivogo mollyuska"
+L2 PRIMERI P_ULITKI  val="27000 let"   desc="skorlupa zhivyh ulitok"
+L2 RAVNOVESIE desc="C14 obrazuetsya na 12% bolshe chem raspadaetsya; ravnovesie dolzhno nastupit za 30 tys; neravnovesnoe reshenie: atmosfere 7-10 tys let"
+L2 MAGNIT     desc="magnitnoe pole padaet (x2 kazhdye 1400 let) -> kosmich. radiacii bolshe -> C14 v proshlom bylo menshe -> zavysenie vozrasta drevnih obrazcov"
+L2 LIBBY      desc="po mneniyu Libbi - metod ne dayot chetkih rezultatov staree 8 tys let"
+.ENDS IERA_C14
+
+* 18. Критика радиометрического датирования (09.03.15 8:46):
+*     tri dopusheniya + primery raskhozhdeniy.
+.SUBCKT IERA_RADIOMETRIKA RM D1 D2 D3 PRIMERI
+L1 RM D1 desc="skorost raspada postoyanna; vozrazhenie: radiegalo pokazyvaet, chto raspad menyaetsya"
+L1 RM D2 desc="sistema zamknuta; vozrazhenie: zamknutyh sistem v prirode net"
+L1 RM D3 desc="100% nachalnye usloviya: mat. veshchestvo bez dochernego; nachalnoe sostoyanie neizvestno"
+L1 RM PRIMERI
+L2 PRIMERI PR_GAVAI  val="0..3.3 mln / 3.6 mlrd" desc="lava 1801 g., metod K-Ar"
+L2 PRIMERI PR_LUNA   val="2.3..8.2 mlrd" desc="5 metodov, lunnyy grunt 1969, Science v.167"
+L2 PRIMERI PR_PORODA val="12..21 mln" desc="poroda molozhe 200 let, Science v.162"
+L2 PRIMERI PR_GELIY  val="defitsit x100000" desc="geliy ot raspadа urana: nazhitogo v 100000 raz menshe, chem dolzhno byt"
+.ENDS IERA_RADIOMETRIKA
+
+* 19. Проблема переходных форм (10.03.15 5:55, 6:21): палеонтологические
+*     цитаты + критика гипотезы Элдриджа-Гоулда.
+.SUBCKT IERA_PEREHODNYE PF DARWIN1 DARWIN2 GEORGE RAUP DAWKINS SIMPSON KITTS DENTON
+L1 PF DARWIN1 desc="'Доказать существование переходных форм можно только с помощью ископаемых останков' - Proiskhozhdenie vidov"
+L1 PF DARWIN2 desc="'Земная кора... скорее - бедная коллекция' - Proiskhozhdenie vidov"
+L1 PF GEORGE  desc="T.N. George, Glasgow, 1960: 'невозможно дать объяснение, которое восполнило бы пробел в останках'"
+L1 PF RAUP    desc="David Raup: 'меньше примеров эволюционных преобразований, чем было при Дарвине'"
+L1 PF DAWKINS desc="kembriyskiy sloj: bespozvonochnye 'появились, не подвергаясь эволюции' - Blind Watchmaker, 1996"
+L1 PF SIMPSON desc="George Simpson: 'большинство новых видов появляются внезапно, без переходных форм'"
+L1 PF KITTS   desc="David Kitts: 'эволюция требует промежуточных форм, а палеонтология их не предоставляет'"
+L1 PF DENTON  desc="M. Denton: критика punctuated equilibrium - provaly mezhdu vetvi (mollyuski/chlenistonogie) ne mozhut byt preodoleny cherez 1-2 promezhutochnyh vida"
+.ENDS IERA_PEREHODNYE
+
+* 20. Генетическая критика дарвинизма (10.03.15 6:21): «универсальный
+*     геном» Шермана как альтернативная рамка; 5 наблюдений.
+.SUBCKT IERA_UNIVERSAL_GENOM UG SHERMAN F1 F2 F3 F4 F5
+L1 UG SHERMAN desc="gipoteza universalnogo genoma (2007): predskazyvaet 'lishnie geny' - ne ispolzuemye v taksyone, rabochie v drugih"
+L1 UG F1 desc="200 sovpadeniy v genah ekholokacii kita i letuchej mysli - raznye taksony, nezavisimoe razvitie"
+L1 UG F2 desc="rabochie geny kostnoy tkani u hryaschevyh ryb, ne ispolzuemye 450 mln let"
+L1 UG F3 desc="genom bdelloidnoy kolovratki: geny zhivotnyh, bakteriy, rasteniy, gribov; objasnenie - gorizontalnyy perenos genov"
+L1 UG F4 desc="gen hordy u prostejshih; 'nuzhen dlya chego-nibud drugogo'"
+L1 UG F5 desc="ekspressiya genov palcev u ryb s zatuhaniem; analogiya s zakonom Gekkkelya"
+.ENDS IERA_UNIVERSAL_GENOM
+
+* 21. Закон гомологических рядов Вавилова (10.03.15 7:05) как
+*     аргумент против случайности эволюции: «объективная система форм».
+.SUBCKT IERA_VAVILOV VAV VAVILOV_1920 LYUBISHCHEV_1957 AVTOR_1994 CHAIKOVSKIY MEYEN SUPERTEKST
+L1 VAV VAVILOV_1920 desc="N.I. Vavilov, zakon gomologicheskih ryadov"
+L1 VAV LYUBISHCHEV_1957 desc="A.A. Lyubishchev: 'nаправление еле теплится'; nachalo nomologicheskogo komponenta evolyucii"
+L1 VAV AVTOR_1994 desc="'most paleontologov i evolyucionistov ne znaet, chto s etimi ryadami delat'"
+L1 VAV CHAIKOVSKIY desc="Yu.V. Chaykovskiy: ryadu po lyubomu printsipu naidutsya sootvetstviya v ryadah po drugim printsipam"
+L1 VAV MEYEN desc="S.Yu. Meyen: mnожественный параллелизм; obektivnaya sistema form zhivogo, nezavisimaya ot filogenii"
+L1 VAV SUPERTEKST desc="vyvod Vlaskina: formy zhivogo - edinyy ansambl', 'gigantskiy supertekst', ne sluchaynaya kollekcija"
+.ENDS IERA_VAVILOV
+
+* 22. Критика палеоантропологии (10.03.15 16:43).
+.SUBCKT IERA_ANTROP AN LUCY ER1470 PILTDOWN NEBRASKA NEANDERTAL ARHEOPTERIKS KRUG_DAT GEKKEL
+L1 AN LUCY desc="afarskiy australopitek: najdeno nemnogo - nizhnechelyust i fragmenty, kolenchatyy sustav v 2 km storonu"
+L1 AN ER1470 desc="R. Leakey, 1972: cherep sovremennogo tipa 'одновременно с australopitekami, 2 mln let'"
+L1 AN PILTDOWN desc="chelovek iz Pilt-downa: chelyust orangutanga s podpilennymi zubami"
+L1 AN NEBRASKA desc="'nebrasskiy chelovek' vosstanovlen po odnomu zubu svini"
+L1 AN NEANDERTAL desc="podvid cheloveka, ne perekhodnyy vid"
+L1 AN ARHEOPTERIKS desc="nastoyashchaya ptica: perje, ptichiy mozg; kogti - kak u turako i goacina; v odnih sloyah s nim - sovremennye pticy"
+L1 AN KRUG_DAT desc="krugovaya argumentacija: sloi datiruyut po ostatkam, ostatki po sloyam"
+L1 AN GEKKEL desc="risunki pseudo-shodstva pseudo-embryonov"
+.ENDS IERA_ANTROP
+
+* 23. Парадигма Власкина по эволюции (11.03.15 6:00) — центральный узел B6:
+*     два полюса + его собственная модель. Полемический приём «Гитлер
+*     завершил» (10.03.15 5:34) — известный апологетический троп, к науке
+*     отношения не имеющий; фиксирую как приём, не как факт.
+.SUBCKT IERA_EVOL_PARADIGMA EP POZICIYA1 POZICIYA2 CLOCK MOISEY TVERD POKOLENIYA MATERIAL
+L1 EP POZICIYA1 desc="atarvisty: estestvennyy otbor ot odnogo pervonachalnogo vida"
+L1 EP POZICIYA2 desc="Vlaskin: iskusstvennyy otbor pod kontrolem Tvorca; pervonachalnyh vidov neskolko"
+L1 EP CLOCK desc="analogiya: chasy v mednom korpuse -> chasovschik; 'bez chasovschika' nazvana antinauchnoy"
+L1 EP MOISEY desc="prorok Moisey opisal sozdanie neskol'kih vidov; material raznyy - dlya odnih zemlya, dlya drugih voda"
+L1 EP TVERD desc="tverd' nebesnaya = nazvanie plotnyh sloev vozduha (poetam letat)"
+L1 EP POKOLENIYA desc="vozrast Vselennoy - verhniy plan po pokoleniyam ot Bytiya"
+L1 EP MATERIAL desc="bytovoy material s post 21:50: 'zvezdy na kupole' - neverno, po mneniyu Vlaskina"
+.ENDS IERA_EVOL_PARADIGMA
+
+* 24. Каталог софистики (10.03.15 2:26, 5:08; 11.03.15 5:49): его рабочая
+*     мета-методика диспутов. Оппоненты 10.03.15 4:06 ему же ставят в
+*     счёт применение тех же приёмов — узлы честности системы.
+.SUBCKT IERA_SOFISTIKA SO S1 S2 S3 S4 DEF
+L1 SO DEF desc="sophistika - metod obshcheniya s nekorrectnoy argumentaciej, chashe vsego s cel'yu pobedy nerazborechivymi sredstvami"
+L1 SO S1 desc="vyderygivanie citaty iz obshchego konteksta"
+L1 SO S2 desc="pripisyvanie opponentu nesvojstvennyh kachestv"
+L1 SO S3 desc="diskreditaciya oppONENTa v glazah okruzhayushchih, chtoby ne prinyali ego tochku zreniya"
+L1 SO S4 desc="ignorirovanie argumenta (primer: spisok veruyushchih uchyonyh)"
+.ENDS IERA_SOFISTIKA
+
+* 25. Внешние источники и ссылки (09.03.15 8:46; 11.03.15 23:04): опоры B6
+*     в его системе. Обратите внимание: креационистская литература
+*     (Тейлор, Моррис, Хэм) и христианские форумы — узлы доверия
+*     внешней базы из IERA_KONTURY (K1-K2), тогда как оппонентов он
+*     метит в K6-K7.
+.SUBCKT IERA_ISTOCHNIKI_KRIT IK TAYLOR1994 MORRIS1995 HAM1993 WILDER_SMITH KURAEV_A KURAEV_B KURAEV_C KURAEV_D ASTRONEWS
+L1 IK TAYLOR1994  desc="П. Тейлор. Сотворение. СПб., 1994"
+L1 IK MORRIS1995  desc="Г. Моррис. Библейские основания современной науки. СПб., 1995"
+L1 IK HAM1993     desc="К. Хэм, Э. Снеллинг, К. Вилэнд. Книга ответов. М., 1993"
+L1 IK WILDER_SMITH desc="Проф. А. Уайлдер-Смит. Происхождение: Откуда взялся мир"
+L1 IK KURAEV_A url="http://kuraev.ru/smf/index.php?topic=623056.0" desc="Христ. критика теории атеизма"
+L1 IK KURAEV_B url="http://kuraev.ru/smf/index.php?topic=623052.0" desc="Христ. критика иудаизма"
+L1 IK KURAEV_C url="http://kuraev.ru/smf/index.php?topic=623053.0" desc="Христ. критика ислама"
+L1 IK KURAEV_D url="http://kuraev.ru/smf/index.php?topic=630303.0" desc="Христ. критика фильма «Матрица»"
+L1 IK ASTRONEWS   url="http://www.astronews.ru/...news=5236" desc="Данные по лунной пыли (О'Брайен, 2006)"
+.ENDS IERA_ISTOCHNIKI_KRIT
+
+
+* 26. Буквальное чтение Бытия (15.03.15 0:10): акты творения = земные сутки.
+*     Аргумент: растения созданы на 3-й день, солнце на 4-й, без «эры»
+*     зелень бы не дожила -> значит сутки, не эпохи.
+*     Маркеры дампера подтверждают: пост собирает фрагменты из 08.03.15
+*     19:17 (241), 09.03.15 21:50 (131), 10.03.15 9:17 (275).
+.SUBCKT IERA_BYTIE_SUTKI BT D1 D2 D3 D4 D5 D6 RASTENIYA SOLNCE
+L1 BT D1 desc="svet; otdelenie sveta ot t'my"
+L1 BT D2 desc="tverd' posredi vody"
+L1 BT D3 desc="susha; zelen' i derevo plodovitoe"
+L1 BT D4 desc="svetila na tverdi nebesnoy"
+L1 BT D5 desc="ryby i ptitsy"
+L1 BT D6 desc="zveri zemnye; chelovek po obrazu Bozhiyu"
+L2 RASTENIYA D3
+L2 SOLNCE D4
+L3 RASTENIYA SOLNCE desc="posledovatel'nost' d-3 -> d-4 isklyuchaet 'eru': zelen' ne perezhivet sutok bez sveta"
+.ENDS IERA_BYTIE_SUTKI
+
+* 27. Вера и чудеса (15.03.15 0:59, 6:26): вера творит чудеса, скептики
+*     не способны; «материалистическое чудо» - зелёный свет светофора
+*     подряд (до шести раз). Пример того, как личный опыт трактуется
+*     как подтверждение системы (узел доверия K1-K2).
+.SUBCKT IERA_VERA_CHUDESA VC SKETIKI SVETOFOR
+L1 VC SKETIKI desc="chudesa 'obhodyat' sketikov storonoy - u nih net very"
+L1 VC SVETOFOR desc="sobstvennyy opyt: zelenyy svet svetofora 6 podryad = 'materialisticheskoe chudo'"
+L2 VC DUMP desc="taktika: 'upromozhestvlenie' - chudo vyzyvaet veru, vera chudo"
+.ENDS IERA_VERA_CHUDESA
+
+* 28. Религия = наука (19.03.15 7:23): религия = наука о мироздании
+*     с учётом фактора Творца. Отказ от реформ церкви.
+.SUBCKT IERA_RELIGIA_NAYKA RN TROREC REFORMY
+L1 RN TROREC desc="religiya = nauka o mirozdani s uchetom faktora Tvorca mira i ego Hozyaina"
+L1 RN REFORMY desc="otkaz: klobuk -> professorskaya shapochka, krestenie krestom -> vozdushnye poceluy = absurd"
+.ENDS IERA_RELIGIA_NAYKA
+
+* 29. Система опровержений (21.03.15 7:39; 10.03.15 5:42; 11.03.15 3:06):
+*     паттерн аргументации. Показал на бывших теориях («теплород»):
+*     научное знание сменяется, факты остаются.
+.SUBCKT IERA_KRITIKA_TEORIY KT TEPLOROD EVOLUCIY UKRASENIYA
+L1 KT TEPLOROD desc="teoriya teploroda = 'kogda-to carstvovala' -> primer smenitelei teoriy"
+L1 KT EVOLUCIYA desc="segodnya carstvuet 'psevdoevolyuciya', zavtra ischeznet"
+L1 KT UKRASENIYA desc="'psedomilliardy let - vilami po vode pisany'; vlastnye faktory - 'kucha faktov, ne vpisuyushchihsya v teoriu'"
+.ENDS IERA_KRITIKA_TEORIY
+
+* 30. Гормональная база «взлома организма» (18.08.21, тема 308975).
+*     ПРИМЕЧАНИЕ: это пересказ популярных статей Власкиным, не медицинская
+*     рекомендация; в нетлисте фиксируется как заявленный им состав.
+.SUBCKT IERA_GORMONY GH SOMATOMEDIN SEROTONIN INSULIN MELATONIN
+L1 GH SOMATOMEDIN desc="istochniki: belok (myaso, ptica, ryba), umernaya nagruzka"
+L1 GH SEROTONIN   desc="95% produkcii v GIT; solnechnyy svet; istochniki: syr, shokolad, banany"
+L1 GH INSULIN     desc="goryuchiy podzheludochnoy; 'izbytok privodit k starenii' (ego formulirovka)"
+L1 GH MELATONIN   desc="preobrazovanie serotonina v son; 'zamedlyaet starenie'; istochniki: kalcii, magniy, B3, omega-6"
+L2 SOMATOMEDIN SEROTONIN desc="syaz': raznye istochniki, obshchaya sistema 'gormony - zdorov'e'"
+L2 SEROTONIN MELATONIN desc="syaz': seroton -> melatonin noc'yu"
+.ENDS IERA_GORMONY
+
+* 31. «Чистая деза» (07-13.11.21, тема 309610): как сделать из ничего
+*     ресурсопоглощающий объект. Замечание: это его собственная идея,
+*     не руководство; здесь фиксируем механизм как элемент его теории
+*     информации (обратная связь к 'Системе выявления ошибок' - блок 6).
+.SUBCKT IERA_DEZA DZ RANDOM_FILE MARKER_SHIFR COST
+L1 DZ RANDOM_FILE desc="cp /dev/urandom na flesku -> mesyac resursa 'spec-sluжby' na raspoznavanie"
+L1 DZ MARKER_SHIFR desc="marker 'zashifrovano' markernm karandashom na fleske -> obsledovanie, sklad, mesyac"
+L1 DZ COST desc="vyvod: desa - istochnik 'полезного' chistogo urona; v odni vorota"
+.ENDS IERA_DEZA
+
+* 32. Трактат =69 (10.11.21, тема 232206): приоритет Задач Разума.
+*     Это уже чистая иерархия - 15 уровней.
+.SUBCKT IERA_PRIORITETY_ZADACH PZ L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 L11 L12 L13 L14 L15
+L1 PZ L1  desc="lyubit' Gospoda Boga"
+L1 PZ L2  desc="lyubit' Sistemu Gospoda Boga"
+L1 PZ L3  desc="lyubit' blizhnego"
+L1 PZ L4  desc="lyubit' Sistemu blizhnego"
+L1 PZ L5  desc="lyubit' Sistemu Sistem blizhnih i Sistemy Gospoda Boga"
+L1 PZ L6  desc="postupat' po zakonu"
+L1 PZ L7  desc="postupat' ishodya iz bezopasnosti"
+L1 PZ L8  desc="postupat' ishodya iz sokhrannosti"
+L1 PZ L9  desc="postupat' ishodya iz poleznogo sebe"
+L1 PZ L10 desc="postupat' ishodya iz sovershennogo sebe"
+L1 PZ L11 desc="postupat' ishodya iz zdravogo smysla"
+L1 PZ L12 desc="postupat' ishodya iz garmonichnogo sebe"
+L1 PZ L13 desc="postupat' ishodya iz razvitiya sebya"
+L1 PZ L14 desc="postupat' ishodya iz priyatnogo sebe"
+L1 PZ L15 desc="postupat' ishodya iz lyubopystva"
+.ENDS IERA_PRIORITETY_ZADACH
+
+* 33. Трактат =69: Система ценностей Разума.
+.SUBCKT IERA_SISTEMA_CENNOSTEY SC C1 C2 C3 C4 C5 C6 C7 C8 C9 C10
+L1 SC C1  desc="Sistema Zadach"
+L1 SC C2  desc="smena prioritetov Zadach"
+L1 SC C3  desc="kontest vypolneniya Zadach"
+L1 SC C4  desc="oblast' opredeleniya Zadach"
+L1 SC C5  desc="Zadachi"
+L1 SC C6  desc="funkcional Zadach"
+L1 SC C7  desc="mirovzrenie dlya Analiza"
+L1 SC C8  desc="mirovzrenie dlya Sinteza"
+L1 SC C9  desc="funkcional samoobucheniya"
+L1 SC C10 desc="samost'"
+L2 SC KRITERII desc="smena CV: sushchestvovanie, istinnost', bezopasnost', zdravyy smysl, funcional'nost'"
+.ENDS IERA_SISTEMA_CENNOSTEY
+
+* 34. «Камень» (23.11.21): 8x8 матрица перестановок цифр 1..8,
+*     сопоставленная с 8 смыслами Библии (Начало-Бог -> Мироздание-Любовь).
+*     Это его попытка универсального кода текста.
+.SUBCKT IERA_KAMEN KA M1 M2 M3 M4 M5 M6 M7 M8
+L1 KA M1 desc="V Nachalo Slovo Bog Nebo Voda"
+L1 KA M2 desc="Byt' Zapyataya Nol' Zemlya Vera Episkopstvo Kristall"
+L1 KA M3 desc="I Zhizn' Svet Sreda"
+L1 KA M4 desc="Bogorodica Angel Monakh Svyashchenstvo Ogon'"
+L1 KA M5 desc="Nadezhda Sud Diakonstvo Drevo"
+L1 KA M6 desc="Trud Miryanstvo List'ya"
+L1 KA M7 desc="Informacionnaya Sistema Dobrodeteli Plody"
+L1 KA M8 desc="Mirozdanie Lyubov'"
+.ENDS IERA_KAMEN
+
+* 35. Трактат =26 (23.11.21): нейтрализация парадоксов - серия приёмов.
+*     'formula_2x2=3/4/5' - его собственная «теория множественности
+*     арифметик» с прикладными применения. Код на C - рабочий цикл вывода.
+.SUBCKT IERA_PARADOXES PD P_CHISLO P_OPER P_STENA P_KORREKT P_MORAL P_NRAV P_ETIKA P_INFO P_GROTESK P_KULTURA P_PRIV P_POSLED P_ISUS
+L1 PD P_CHISLO   desc="02=2; 0123456789 - to zhe chislo c nulem"
+L1 PD P_OPER     desc="'8/2*(4)': skobki - pervye operacii; paradoks tochnosti chisla Pi"
+L1 PD P_STENA    desc="neprobievayemaya stena + vseprobievayushee yadro: net stolknoveniya ili poterya harakteristiki"
+L1 PD P_KORREKT  desc="'eto vyrazhenie nekorrectno': smysl pravilen, forma predstavleniya net"
+L1 PD P_MORAL    desc="kogo vstretit' na meste: 7 variantov (vstretit' pervogo, vstretit' i vyyti, dat' samim reshit', ...)"
+L1 PD P_NRAV     desc="vybor nesovershennykh deystviy: 5 variantov (peresmotret' priorities, pervyy prishedshiy, otkaz - smirenie, sovest', reshenie slozhnostey)"
+L1 PD P_ETIKA    desc="etika k drugoy grupe: obshchaya etika lyubvi, ne delat' drugomu togo, chego ne khochesh sebe"
+L1 PD P_INFO     desc="odnovremenno teoremy 2x2=3, 2x2=4, 2x2=5: raznye geometrii/situacii"
+L1 PD P_GROTESK  desc="planeta / atom / Vselennoy: 2 izmereniya i 2 kategorii harakteristik"
+L1 PD P_KULTURA  desc="Isus poluchal info i ot Iudy, i ot padshogo angela: 'informaciya ne zagryaznyaet' (Мк.5, Мф.26)"
+L1 PD P_PRIV     desc="prava BS i IS: IS - ispolnitel'nye i sudebnye; zakonodatel'nye - IS s polnoy endokrinnoy sistemy"
+L1 PD P_POSLED   desc="neposledovatelnost': posledovatel'nyy fakt - pravdivyy, neposledovatel'nyy - obraznyy ili oshibochnyy"
+L1 PD P_ISUS     desc="nesovershenstvo deystviy Isusa: On sam sebya kritikoval; voskres = vlast'"
+.ENDS IERA_PARADOXES
+
+* 36. Военный дискурс 2022 (тема 310795, 26.02-04.03.22). ЭТО БЛОК
+*     РИТОРИКИ, НЕ ФАКТОВ. Внутри: утверждения о ходе боевых действий,
+*     ссылки на российские источники (Минобороны РФ, topwar, rusvesna, KP),
+*     контрзаявления о «фейках». НЕСКОЛЬКО УТВЕРЖДЕНИЙ ПРОТИВОРЕЧАТ
+*     ПРОВЕРЯЕМЫМ ДАННЫМ: «82 пограничника с Змеиного на выдаче сухпайка»
+*     — позднее выяснилось, что defenders Змеиного были в плену и
+*     обменивались позже (не 'предательство'), атрибуция ударов по
+*     Харькову и Мелитополю 'украинскими' системами - не подтверждена
+*     независимыми источниками; цифры потерь (498/1597 против 2870/3700)
+*     - официальный спора, не проверяемый на тот момент.
+.SUBCKT IERA_DISCOURS_2022 WD S1 S2 S3 S4 S5 S6
+L1 WD S1 desc="utverzhdeniya о boevyh deystviyах (Mirobdoonu RF, rusvesna, topwar, KP)"
+L1 WD S2 desc="kontr-fake: 'zapadnye media feyki', 'Strеla-10 ne tank', 'Kalibr ne raketa' - detaliхья iskluchitelno po odnoy source"
+L1 WD S3 desc="Svyaz's 'победами': вouyen' na tverd, plen, 'сдавшиеся роты'"
+L1 WD S4 desc="vybor istochnikov: К1-К2 (rus sources) dlya potverzhdeniy, К6-К7 (zapad) - dlya feykov"
+L1 WD S5 desc="otnosu: 'krovnye bratya', 'antyrossiya' - ritoricheskiy priyem 'ohotniki i dobycha'"
+L1 WD S6 desc="NACHAL'NYY POST: lозунги + opravdanie udarоv; soderzhit oskorblenija i etnicheskie pvoinitel'nye obrazleniya - NE PEREPOIZVODITSYA v netliste"
+.ENDS IERA_DISCOURS_2022
+
+* 37. Самоопределение автора (03.03.22 2:14): 'я родоначальник паллиативной
+*     медицины и семантического анализа'. Маркер дампера здесь ведёт
+*     обратно к посту 08.03.15 10:27 - фрагменту о системе абстрактного
+*     восприятия речи. Кросс-связь с IERA_ONTOLOGIYA и IERA_OPREDELENIE_IR.
+.SUBCKT IERA_SELF_IDENT SI PALIATIV SEMANTIC REAL_LAUREAT
+L1 SI PALIATIV desc="zayavlenie: 'rodonaеhnik pallyativnoy meditsiny'"
+L1 SI SEMANTIC desc="'i semanticheskogo analiza teksta, ispol'zuemogo seychas v internpoiskovikakh'"
+L2 SEMANTIC IERA_ONTOLOGIYA desc="kross-link: marker -> fragment 08.03.15 o sisteme abstraktnogo vos priyatiya rechi"
+L2 SI REAL_LAUREAT desc="nenavist' i prestizh otnyne' - ne podtverzhdaetsya nezavisimymi publikacii"
+.ENDS IERA_SELF_IDENT
+
+
+* 38. Военная риторика (04.03.22):
+    * Утверждения о захвате населённых пунктов (Минобороны РФ)
+    * Ссылки на официальные источники
+    * Оборонительная риторика («освобождение от нациков»)
+
+* 39. Самопрезентация и достижения (04.03.22):
+    * Заявления об авторстве в паллиативной медицине
+    * Семантический анализ в поисковиках
+    * Коммерческие изобретения
+    * Политические теории
+
+* 40. Религиозные материалы (04.03.22):
+    * Ссылки на критику различных вероучений
+    * Христианская апологетика
+    * Библейские отсылки
+
+* 41. Теория о левшах (06.03.22):
+    * Статистика: 8% левшей среди обычных людей
+    * 20% среди гениев
+    * Исторические личности-левши
+
+* 42. Гуманитарные коридоры (07.03.22):
+    * Объявление режима тишины
+    * Открытие гуманитарных коридоров
+    * Международные контакты (Макрон)
+
+* 43. Критика Украины (11.03.22 - 17.03.22):
+    * Обвинения в нацизме
+    * Ссылки на обстрелы Донбасса
+    * Утверждения о планировавшемся наступлении
+
+* 44. Дискурс о русском языке (18.03.22):
+    * Сравнение с латынью
+    * Прогноз сохранения языка
+
+* 45. Экспорт пшеницы (21.03.22 - 03.04.22):
+    * Лидерство России в экспорте
+    * Статистические данные
+    * Защита от обвинений
+
+* 46. Конфликтная риторика (03.04.22 - 15.04.22):
+    * Обменные оскорбления
+    * Утверждения о военных преступлениях
+    * Обвинения в фейках
+
+* 47. Исторические параллели (13.04.22):
+    * Ссылка на Богдана Хмельницкого
+    * Противопоставление с Бандерой
+
+* 48. Критика украинской стороны (14.04.22 - 15.04.22):
+    * Обвинения в массовом распространении фейков
+    * Утверждения о военных преступлениях
+    * Ссылки на международные источники
+
+* 49. Комментарии о потерях (15.04.22):
+    * Утверждения о сдаче в плен
+    * Ссылки на официальные источники
+    * Критика украинских СМИ
+
+КОММЕНТАРИИ К НЕТЛИСТУ:
+
+1. Доминирующая тема: военная риторика и критика Украины.
+2. Повторяющиеся паттерны:
+    * Ссылки на официальные источники
+    * Утверждения о превосходстве России
+    * Критика украинской стороны
+3. Личные темы:
+    * Самопрезентация и достижения
+    * Религиозные взгляды
+    * Теория о левшах
+4. Конфликтная риторика:
+    * Оскорбления и взаимные обвинения
+    * Утверждения о военных преступлениях
+    * Ссылки на исторические параллели
+5. Структура дискурса:
+    * Информационная война
+    * Защита российской позиции
+    * Критика оппонентов
+
+
+* Продолжение нетлиста, кусок 8 (посты 04.03.22 - 15.04.22, темы 310795
+* и смежные). Нумерация продолжается с 38.
+
+* 38. Пересылка сводок (04.03.22 10:37): прямая цитата Минобороны РФ без
+*     комментариев. Паттерн «передатчик», не «аналитик» — узел без
+*     собственной оценки.
+.SUBCKT IERA_SVODKI_SV SV KONASHENKOV DNR10
+L1 SV KONASHENKOV desc="briefing MO RF: 10 naselennyh punktov pod kontrolem DNR i RF"
+L2 SV DNR10 desc="kopiya, bez sobstvennoy argumentacii"
+.ENDS IERA_SVODKI_SV
+
+* 39. Самоидентификация «гений» + каталог критики конфессий (04.03.22 13:14).
+*     Ключевой блок: 19 ссылок orthodoxy.cafe (критика коптов, армян,
+*     католиков, протестантов, СИ, мормонов, иудаизма, ислама, конфуцианства,
+*     даосизма, зороастризма, индуизма, синтоизма, буддизма, коммунизма,
+*     матрицизма, язычества, саентологии) + 4 ссылки на собственные
+*     трактаты gotai.net. Продолжение IERA_ISTOCHNIKI_KRIT (блок 25).
+.SUBCKT IERA_KATALOG_KONFESSIY KK G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 TRAKTATY
+L1 KK G3  desc="kritika ucheniya ateizma"
+L1 KK G4  desc="kritika ucheniya koptskoy cerkvi"
+L1 KK G5  desc="kritika ucheniya armyanskoy cerkvi"
+L1 KK G6  desc="kritika ucheniya assiriyskoy cerkvi"
+L1 KK G7  desc="kritika ucheniya katolichestva"
+L1 KK G8  desc="kritika ucheniya protestantizma"
+L1 KK G9  desc="kritika ucheniya svideteley Iegovy"
+L1 KK G10 desc="kritika ucheniya mormonizma"
+L1 KK G11 desc="kritika ucheniya iudaizma"
+L1 KK G12 desc="kritika ucheniya islama"
+L1 KK G13 desc="kritika ucheniya konfucianstva"
+L1 KK G14 desc="kritika ucheniya daosizma"
+L1 KK G15 desc="kritika ucheniya zoroastrizma"
+L1 KK G16 desc="kritika ucheniya induizma"
+L1 KK G17 desc="kritika ucheniya sintoidzma"
+L1 KK G18 desc="kritika ucheniya buddizma"
+L1 KK G19 desc="kritika ucheniya kommunisticheskogo veroucheniya"
+L1 KK G20 desc="kritika ucheniya matricizma"
+L1 KK G21 desc="kritika ucheniya slavyanskogo yazychestva"
+L1 KK SAENTOLOGIYA desc="kritika ucheniya saentologii (gotai 309798)"
+L1 KK TRAKTATY desc="Traktat o razvitii mozga (303121), Kak khristianin izmenyal Mirozdanie (308681/308676), Syuzhety s IS (306409), 'Zakhvat kontrolya nad Mirom' (307384)"
+L2 KK IERA_KATALOG desc="cross-link: katalog otzivayetsya na IERA_ISTOCHNIKI_KRIT (blok 25); taktika: perechen' 19+1 konfessiy - demonstraciya shiroty pokrytiya"
+.ENDS IERA_KATALOG_KONFESSIY
+
+* 40. Приём «юмор и гротескный нарциссизм» (05.03.22 1:49):
+*     собственная теория защиты: юмор обезоруживает врагов,
+*     ссылка на Ин 10:32 и Ин 5:36.
+.SUBCKT IERA_PRIOEM_YUMOR PY IOANN1 IOANN2 DIAKON
+L1 PY IOANN1 desc="In 10:32 - 'za kotoroe iz nih khochete pobit' Menya kamnyami?'"
+L1 PY IOANN2 desc="In 5:36 - dela svidetel'stvuyut o Nem"
+L1 PY DIAKON desc="'Po Kamnyu skromnym nado byt' tolko d'yaconam' - grоtesknoe oboznachenie men'shego dostoinstva"
+L2 PY IERA_SELF_IDENT desc="cross-link: priem primenyaet k sebe, sm. blok 37"
+.ENDS IERA_PRIOEM_YUMOR
+
+* 41. Ответ на насмешку «ты Исус» (05.03.22 7:56):
+*     теология Причастия как обоснование самоидентификации.
+.SUBCKT IERA_PRICHASTIE PC IN13 PETR NAZIKI5
+L1 PC IN13 desc="In 13:8 - umovenie nog: 'esli ne umoyu tebya, ne imeesh' chasti so Mnoyu'"
+L1 PC PETR desc="vyvod: posle Prichastiya vse khristiane stanovyatsya Isusom"
+L1 PC NAZIKI5 desc="'5% natsikov' - ob'yasnenie mitinga v Khersone: menshinstvo + 30 let promyvaniya mozgov"
+.ENDS IERA_PRICHASTIE
+
+* 42. Мифология личных достижений (05.03.22 5:08). Пять заявлений,
+*     все без ссылок, все с пометкой 'Odin ya napisal'. Это самоописание
+*     на грани грандиозного нарциссизма.
+.SUBCKT IERA_MIFI_DOSTIZHENIY MD PALIATIV SEMANTIC POL_LAGERYA KURILY KRYM_TERRITORIYA TELEFON_ZERKALCE
+L1 MD PALIATIV desc="'na moey sovesti vozniknovenie palliativnoy meditsiny'"
+L1 MD SEMANTIC desc="'i semanticheskogo analiza teksta v internetpoiskovikakh'"
+L1 MD POL_LAGERYA desc="'odin ya napisal pro pol'skie lagerya smerti - konclagerya dlya krasnoarmeeytsev'"
+L1 MD KURILY desc="'odin ya napisal pro yuzhnye Kurily - zakonno kak kontributsiya'"
+L1 MD KRYM_TERRITORIYA desc="'peredacha Kryma - ne vse formalnosti; Malorossiya i Krym dolzhny otyti Rossii'"
+L1 MD TELEFON_ZERKALCE desc="'odin telefon s zerkal'tsem dlya zhenshchin chego stoit' - kommercheskiy priklad"
+L2 MD IERA_SELF_IDENT desc="cross-link: blok 37; kolichestvo ne podtverzhdeno, ni odnoy vneshney ssylkoy"
+.ENDS IERA_MIFI_DOSTIZHENIY
+
+* 43. Пересылка сводок (06.03.22): биолаборатории, Азов.
+*     POMETKA: utverzhdeniya o biolaboratoriyakh USA ne podtverzhdeny
+*     nezavisimymi istochnikami i rassmatrivayutsya kak propaganda.
+*     Fiksiruyu kak peredachu tezisov MO RF, ne kak fakt.
+.SUBCKT IERA_BIO_ZAVIDI BZ BIOLAB AZOV_LYUDI PATOGENY
+L1 BZ BIOLAB desc="'Minzdrav Ukraine - akt unichtozheniya patogenov, Poltava/Khar'kov' - MO RF"
+L1 BZ PATOGENY desc="'vskryta voenno-biologicheskaya programma, finansiruemaya SShA' - MO RF"
+L1 BZ AZOV_LYUDI desc="'Azov rasstrelal kolonnu mirnykh grazhdan iz Mariupolya'"
+L2 BZ IERA_DISCOURS_2022 desc="cross-link: prodolzhenie bloka 36; istochnik - odna storona konflikta"
+.ENDS IERA_BIO_ZAVIDI
+
+* 44. «Наступление 8 марта» (06.03.22 15:58): Пушилин, ноутбук
+*     с лицензионным номером реестра НАТО из штаба «Правого сектора»
+*     в Бердянском. Пересылка трёх источников (u-f.ru, Rambler, TASS) —
+*     все российские. Не подтверждено независимо.
+.SUBCKT IERA_NASTUPLENIE_8MARTA N8 PUSHILIN NOTEBOOK NATOMARKA KARTA FLAGI
+L1 N8 PUSHILIN desc="glava DNR: nastuplenie na Krym i Donbass zaplanirovano na 8 marta"
+L1 N8 NOTEBOOK desc="noutbuk s 'litsenzionnym nomerom reestra NATO' nayden v s. Berdyanskoe"
+L1 N8 NATOMARKA desc="dokumenty marked emblemoy Severoatlanticheskogo alyansa"
+L1 N8 KARTA desc="krasnym - mesta dislokatsii VS RF, sinim - tochki zakhoda VSU"
+L1 N8 FLAGI desc="'flagi Germanii, Ispanii' - dokazatel'stvo podderzhki iz-za rubezha"
+L2 N8 IERA_DISCOURS_2022 desc="cross-link: blok 36"
+.ENDS IERA_NASTUPLENIE_8MARTA
+
+* 45. Галерея «недооценённых гениев» (06.03.22 17:14). 15 примеров
+*     (Shalyapin/Peshkov, Vrubel', Nabokov, Mukha, Ranevskaya, Disney,
+*     Spilberg, Einstein, Butlerov, Verdi, Beethoven, Prokof'ev, Newton,
+*     Mendeleev, Kapitsa). Funkciya bloka: samoopravdanie - 'menya
+*     tozhe nazyvali bezdarem'.
+.SUBCKT IERA_NEDOOTSENENNYE NE SHALYAPIN_PESHKOV VRUBEL NABOKOV MUKHA RANEVSKAYA DISNEY SPILBERG EINSTEIN BUTLEROV VERDI BEETHOVEN PROKOFYEV NEWTON MENDELEEV KAPITSA
+L1 NE SHALYAPIN_PESHKOV desc="peshkov vzyali v khor, Shalyapina - zhurnalistom"
+L1 NE VRUBEL desc="akvarel' otkazalis' prinyat za dva rublya, seychas - kollekciya Russkogo muzeya"
+L1 NE NABOKOV desc="sbornik 67 stikhotvoreniy razkritikoval V. Gippius"
+L1 NE MUKHA desc="'absolyutnoe otsutstvie talanta' - prof. L'goty, Prague"
+L1 NE RANEVSKAYA desc="'sovershennaya bezdar'' - rezhisser podmoskovnogo teatra"
+L1 NE DISNEY desc="uvolen 'za vydayushchuyusya nesposobnost' k risovaniyu'"
+L1 NE SPILBERG desc="ne postupil na kinofakultet 'iz-za polnogo otsutstviya talanta'"
+L1 NE EINSTEIN desc="do 4 let ne umel govorit'; 'iz takoy bezdari nichego put'nogo ne vyidet'"
+L1 NE BUTLEROV desc="vinoznik pozhar v Kazanskom universitete; nakazanie - tablichka 'velikiy khimik'"
+L1 NE VERDI desc="Milanskaya konservatoriya: 'ostav'te mysl' o konservatorii'"
+L1 NE BEETHOVEN desc="'beznadezhen' - prepodavatel' muzyki"
+L1 NE PROKOFYEV desc="prem'era 'Romeo i Dzhul'yetta' otmenena - 'muzika slishkom slozhna'"
+L1 NE NEWTON desc="uchilsya tak plokho, chto 'ne podaet nadezhd'"
+L1 NE MENDELEEV desc="provalil ekzamen po khimii; postupil v pedagogicheskiy"
+L1 NE KAPITSA desc="isklyuchen iz Kronshtadtskogo real'nogo uchilishcha za neuspevaemost'"
+L2 NE IERA_MIFI_DOSTIZHENIY desc="cross-link: blok 42; funkciya - opravdanie ot 'nazvanie bezdarem'"
+.ENDS IERA_NEDOOTSENENNYE
+
+* 46. Теория левшей (06-07.03.22): 8% obshch. -> 20% sredi geniev;
+*     levshami byli Nyuton, Einstein, Beethoven, Prokof'ev.
+*     Petr I zapreshchal svidetel'stvovat 'krivym, ryzhim, levorykim';
+*     ban v Twitter = 'proizvol'.
+.SUBCKT IERA_LEVSHI LV PROCENT_8 PROCENT_20 LIST_GRAMOT PETR_I TWITTER_BAN
+L1 LV PROCENT_8 desc="sredi obychnykh lyudey - 8%"
+L1 LV PROCENT_20 desc="sredi geniev - 20%; 'levshi bolee chem vdvoe odarennee pravshey'"
+L1 LV LIST_GRAMOT desc="Nyuton, Einstein, Beethoven, Prokof'ev - levshi"
+L1 LV PETR_I desc="'ponazhe Bog shel'mu metit' - zapret svidetel'stvovat krivym, ryzhim, levorykim"
+L1 LV TWITTER_BAN desc="'menya lishayut prava golosa' - interpretatsiya blok-akkaunta kak proizvol protiv levshikh"
+L2 LV IERA_SELF_IDENT desc="cross-link: samoprezentaciya; kontekst: blok-akkaunta ne svyazan s levorukost'yu"
+.ENDS IERA_LEVSHI
+
+* 47. Критика Апокалипсиса (11.03.22, Трактат =64). Самый структурный
+*     богословский фрагмент куска: сомнение в каноничности Откровения.
+*     Аргументы: 'skoro' ne nastupilo bolee chem za tysyachu let;
+*     dva voskresenija protiv Odnogo v Ин 6:39; otvergalis' Grigoriem
+*     Bogoslovom, Kirillom Ierusalimskim, Feodorom Karskim, Dionisiem
+*     Aleksandriyskim, Evgeniem Kesariyskim.
+.SUBCKT IERA_APOKALIPSIS AP OTVERGshie SROKI DVA_VOSKRESNIY PODLINNOST NINEVIYA
+L1 AP OTVERGshie desc="Grigoriy Bogoslov ne prinimal; Kirill Ierusalimskiy otvergal; Vostochnaya cerkov' prinyala po ustupku Zapadnoy"
+L1 AP SROKI desc="Otkr 1:3, 22:10, 3:11, 22:7, 22:12, 22:20 - 'skoro'/'vremya blizko' bolee chem za 1000 let ne nastupilo"
+L1 AP DVA_VOSKRESNIY desc="Otkr 20:5 ('pervoe voskresenie') i 20:12 - protiv Ин 6:39 ('v posledniy den')"
+L1 AP PODLINNOST desc="somneniya vyskazyvali Dionisiy Aleksandriyskiy (III v.), Evgeniy Kesariyskiy (IV v.)"
+L1 AP NINEVIYA desc="primer otmeny prorochestva v Biblii - Nineviya; vyvod: prorochestva Apokalipsisa mogut byt' 'obraznymi' ili otmenyonnymi"
+L1 AP ALEKSANDR_NEVSKIY desc="'Dumayu strеmilsya k istine, a istina - v pravoslavnom khristianstve'"
+L2 AP IERA_ONTOLOGIYA desc="cross-link: vnutrenniy tekst protiv 'tverdi' (post 09.03.15 21:50) - zhe upor na rabotu s tekstom, ne na doktrinu"
+.ENDS IERA_APOKALIPSIS
+
+* 48. «Русские — самая храбрая нация» (12-13.03.22). Struktura:
+*     10% potery drugikh vs 90% potery russkikh; Kulikovo (12 knyazey,
+*     483 boyarina - 60% komandnogo sostava); Matrosov, 28 panfilovtsev,
+*     kreyser 'Varyag'; otvet na tezis o 'truslivosti'.
+.SUBCKT IERA_KHRABROST RU PROCENT10 PROCENT90 KULIKOVO MATROSOV PANFILOVTSEV VARYAG MOSKVA
+L1 RU PROCENT10 desc="drugie natsii otstupali pri 10% potery'"
+L1 RU PROCENT90 desc="russkie otstupali inogda i pri 90% potery'"
+L1 RU KULIKOVO desc="ubitikh khoronili 8dney; 12 knyazey, 483 boyarina (60% komandnogo sostava)"
+L1 RU MATROSOV desc="zakryl soboyu ambrzuru"
+L1 RU PANFILOVTSEV desc="28 geroyev"
+L1 RU VARYAG desc="kreyser, ne snal flega"
+L1 RU MOSKVA desc="'Napoleon i Gitler - 'prishli v gosti - isportili nastroenie''"
+L2 RU IERA_DISCOURS_2022 desc="cross-link: blok 36"
+.ENDS IERA_KHRABROST
+
+* 49. Karta dezinformacii (03-15.04.22): spisok 'ukrainskikh fejkov'
+*     (o. Zmejnyj, rodil'nya, babka s bankoj, Babij Jar, 'detskie obstryely').
+*     SIMMETRIJA: op Academy: vsyo s ukrainskikh istochnikov = fejk,
+*     vsyo s rossiyskikh = fakt. Klyuchevoy uzel zakrytogo kontura doveriya.
+.SUBCKT IERA_KARTA_DEZY KD ZMEINYJ RODDOM BABKA_BANKA BABIY_YAR FABRIKA
+L1 KD ZMEINYJ desc="'82 pogranichnika blagopoluchno sdalis' v plen, poluchali sukhpayok'"
+L1 KD RODDOM desc="'v roddome zaseli natsiki'"
+L1 KD BABKA_BANKA desc="'babka, kotoraya yakoby bankoy samolet sbila'"
+L1 KD BABIY_YAR desc="'OBSE podderzhal feyk s obstrelom Bab'yego Yara'"
+L1 KD FABRIKA desc="'Ukraine - fabrika fejkov'; protiv: 'u nas feyki nosyat epizodicheskiy kharakter' (14.04.22) - sravnenie s 12 apostolami, 1 iz merzavtsev"
+L2 KD IERA_KONTURY desc="cross-link: ukrainskie istochniki = K6-K7 (vrednye), rossiyskie = K1-K2; polnaya asimmetriya doveriya"
+.ENDS IERA_KARTA_DEZY
+
+* 50. Kategorizacija opponentov (final'nyy uzel kuska 8):
+*     'zaslannyy kazachok', 's fabriki trolley', 'IP 199.249.230.0'.
+*     Priyem: opponent ne argumentiruyetsya, a atributiruyetsya.
+.SUBCKT IERA_KATEGORIYA_OPONENTOV KO KAZACHOK FABRIKA_TROLLEY IP_PROBIY
+L1 KO KAZACHOK desc="'zaslannyy kazachok' - sugestija inostrannogo agenta"
+L1 KO FABRIKA_TROLLEY desc="'ne s fabriki trolley li ty'"
+L1 KO IP_PROBIY desc="'probil 199.249.230.0 po IP - ty iz shtatov'"
+L2 KO IERA_SOFISTIKA desc="cross-link: blok 24; kategorizaciya zamenyaet argumentaciyu - odin iz nemetodov, kotorye on zhe perеchislyayet"
+.ENDS IERA_KATEGORIYA_OPONENTOV
+
+
+* Кусок 9 (15.04.22 — 03.06.22). Нумерация с 51. Ключевая особенность
+* куска: смена функции текстов — часть постов больше не «полемика»,
+* а «библиотека» (он цитирует самого себя через дампер и выстраивает
+* мостики к своим же трактатам 2015 года). Плюс один личностный слой.
+
+* 51. Обновление Камня (02.05.22 14:45): расширение с 6 до 8 строк,
+*     имена-гласные как колонка 1 (ОХ, АЛИЛУЯ, АВВА, ЯИСУАС, АМИНЬ, ШМА,
+*     ИЗРАИЛЬ), отдельная строка Смиренномудрие.
+*     CROSS-LINK: продолжение блока 34; показывает, что система живая,
+*     не архивная — он к ней возвращается и достраивает.
+.SUBCKT IERA_KAMEN_V2 KV OKH ALILUYA AVVA YAISUAS AMIN SHMA IZRAIL SMIRENNO
+L1 KV OKH       desc="1: ОХ, Молитва, Начало, Слово, Небо, Бог, Вода"
+L1 KV ALILUYA   desc="3: АЛИЛУЯ, И, Мудрость, Жизнь, Свойства, Свет, Церковь, Среда"
+L1 KV AVVA      desc="4: АВВА, Богородица, Рассуждение, Ангел, Монах, Чаша, Священство, Огонь"
+L1 KV YAISUAS   desc="5: ЯИСУАС, Надежда, Анализ, Суд, Согласие, Крест, Диаконство, Древо"
+L1 KV AMIN      desc="6: АМИНЬ, Труд, Изменение, Воля, Кровь, Тварь, Мирянство, Листья"
+L1 KV SHMA      desc="7: ШМА, Информационная Система, Послушание, Оглашение, Хлеб, Добродетели, Дух, Плоды"
+L1 KV IZRAIL    desc="8: ИЗРАИЛЬ, Мироздание, Благочиние, Прощение, Вино, Муж, Жена, Любовь"
+L1 KV SMIRENNO  desc="Смиренномудрие = Молитва, Смирение, Мудрость, Рассуждение, Анализ, Изменение, Послушание, Благочиние"
+L2 KV IERA_KAMEN desc="cross-link: блок 34"
+.ENDS IERA_KAMEN_V2
+
+* 52. Определение Личности (12.05.22 16:04): пять компонентов; структурно
+*     это потомок блоков 32 и 33 — Zadach + Systema cennostey, склеенные.
+*     Показывает, что за 7 лет определения стабилизировались.
+.SUBCKT IERA_LICHNOST LP SZ SC SAMOST FR MVA MVS SO
+L1 LP SZ
+L1 LP SC
+L1 LP SAMOST
+L1 LP FR
+L1 LP MVA
+L1 LP MVS
+L1 LP SO
+L2 LP IERA_SISTEMA_CENNOSTEY desc="cross-link: блок 33"
+L2 LP IERA_PRIORITETY_ZADACH desc="cross-link: блок 32"
+L2 LP IERA_SELF_IDENT desc="cross-link: блок 37; объявление себя 'Личностью' через это определение"
+.ENDS IERA_LICHNOST
+
+* 53. Свобода воли (16.05.22 23:06). Определение через контроль.
+*     Три свидетеля = бесконечная вариативность. Промысел контролирует
+*     последствия (Иеремия 10:23).
+.SUBCKT IERA_SVOBODA_VOLI SV KZ KI SVI
+L1 SV KZ  desc="контроль над своей Системой Задач"
+L1 SV KI  desc="контроль над исполнением своих Задач"
+L1 SV SVI desc="2 свидетеля = реализация; 3 = бесконечная вариативность"
+L2 SV IERA_LICHNOST desc="cross-link: блок 52"
+L2 SV IERA_SISTEMA_CENNOSTEY desc="cross-link: блок 33"
+.ENDS IERA_SVOBODA_VOLI
+
+* 54. Формализация как ответ на упрощение (15.05.22 23:06).
+*     Логика: nоты формализуют музыку, не упрощают; Камень — то же самое.
+*     Пара Мф 16:18 (камень) и Мф 13:30 (пшеница) — библейская легитимация
+*     его собственной формализации.
+.SUBCKT IERA_FORMALIZACIY FM NOTA KAMEN_ISUS SVOBODA
+L1 FM NOTA desc="ноты = формализация музыки, не упрощение"
+L1 FM KAMEN_ISUS desc="Мф 16:18 - 'ты Петр и на сем камне Я создам Церковь'; Мф 13:30 - 'пшеницу уберите в житницу'"
+L1 FM SVOBODA desc="'Я дал людям свободу' - через Систему Задач и Систему ценностей"
+L2 FM IERA_KAMEN desc="cross-link: блок 34"
+L2 FM IERA_SVOBODA_VOLI desc="cross-link: блок 53"
+L2 FM IERA_LICHNOST desc="cross-link: блок 52"
+.ENDS IERA_FORMALIZACIY
+
+* 55. Опровержение атеизма — переиздание (15.05.22 4:35). Критический
+*     узел. Дампер восстанавливает материал 08.03.15 10:27-10:33
+*     (тема 124350), почти дословно. Структура 2015 сохранена;
+*     добавлены свежие примеры (Брекзит 2016, Трамп-Клинтон 2016,
+*     Тереза Мэй 2019, Ликуд-Кахоль-Лаван 2019).
+*     POMETKA: аргументы (корпускулярно-волновой дуализм, синхронность
+*     галактик, соединение Америк, обратная сторона Луны, Митохондриальная
+*     Ева, сон Ломоносова) — в большинстве давно разобраны или не
+*     поддерживаются современными данными.
+.SUBCKT IERA_ATEIZM_V2 AV D1 D2 D3 D4 MATER
+L1 AV D1 desc="тип 1: наблюдения (радиусы орбит, соединение Америк, обратная сторона Луны, 1-оборот галактик за 1 млрд лет)"
+L1 AV D2 desc="тип 2: статистика (Брекзит 51,9/48,1; Трамп-Клинтон 218/276; Тереза Мэй 325/306; Ликуд-Кахоль-Лаван 36/35)"
+L1 AV D3 desc="тип 3: наука (корпускулярно-волновой дуализм, интерпретируемый как зависящий от наблюдателя)"
+L1 AV D4 desc="тип 4: свидетельства людей о Боге, Богородице, ангелах, душах умерших (сон Ломоносова 1765, записан Штелином)"
+L1 AV MATER desc="'сам я придерживаюсь материализма, но не грубого' - позиция 2015 сохраняется в 2022"
+L2 AV IERA_ONTOLOGIYA desc="cross-link: блок 6"
+L2 AV IERA_MOL_ZEMLYA desc="cross-link: блок 16"
+L2 AV IERA_BYTIE_SUTKI desc="cross-link: блок 26"
+L2 AV IERA_PEREHODNYE desc="cross-link: блок 19"
+L2 AV IERA_UNIVERSAL_GENOM desc="cross-link: блок 20"
+L2 AV IERA_KRITIKA_TEORIY desc="cross-link: блок 29"
+L2 AV IERA_VERA_CHUDESA desc="cross-link: блок 27 - 'вера творит чудеса' как цель всего блока"
+.ENDS IERA_ATEIZM_V2
+
+* 56. Теология врагов (12.05.22 16:13; 04.04.22 4:06; 12.06.22 0:14).
+*     Матфей 18:15-17 - обличение, потом 'как язычник и мытарь';
+*     Мф 21:19 - смоковница. Применение: 'молиться могу, в любви
+*     признаваться брезгую'. Направлено на конкретного оппонента.
+.SUBCKT IERA_TEOR_VRAGOV TV MATEY18 MATEY12 MATEY21 MOLEC
+L1 TV MATEY18 desc="Мф 18:15-17 - обличение, потом как язычник и мытарь"
+L1 TV MATEY12 desc="Мф 12:46-50 - 'кто брат мой'"
+L1 TV MATEY21 desc="Мф 21:19 - смоковница засохла"
+L1 TV MOLEC desc="'молиться я за него могу, а в любви ему признаваться брезгую'"
+L2 TV IERA_PRICHASTIE desc="cross-link: блок 41; та же логика 'Иисус разрешил - и я могу'"
+L2 TV IERA_SELF_IDENT desc="cross-link: блок 37"
+.ENDS IERA_TEOR_VRAGOV
+
+* 57. Кого оправдать (13.06.22 4:14 - 6:00): демагогическая ловушка
+*     на портрете россиянина. Оппонент строит портрет из его же цитат.
+*     Его защита: фал 'все люди млекопитающие' и разговор о комарах.
+*     Это самоприменение его же каталога софистики (блок 24) в обе стороны.
+.SUBCKT IERA_HIURGIKA HI KOMAR MLEKOP UBIYTSA_SUD MNEVRA
+L1 HI KOMAR desc="раздавить комара не делает убийцей; комар мог быть вымышлен"
+L1 HI MLEKOP desc="'если все люди млекопитающие, это не значит что все млекопитающие люди'"
+L1 HI UBIYTSA_SUD desc="'убийца это тот кого судья осудил за убийство'"
+L1 HI MNEVRA desc="хирург режет ножом живых людей - для невежды выглядит как убийца"
+L2 HI IERA_SOFISTIKA desc="cross-link: блок 24; применяет каталог к оппоненту"
+.ENDS IERA_HIURGIKA
+
+* 58. Персональный слой (19.05.22 - 14.05.22). POMETKA: не данные для
+*     системы ИР, а данные о состоянии автора.
+.SUBCKT IERA_LICH_SL LS DOBER_SKASKI KOROVAN SAMOVNUSTVENIE KOSMOS
+L1 LS DOBER_SKASKI desc="'давал утки больным, таскал бомжей на теплотрассу, подавал милостыни тысячерублёвыми'"
+L1 LS KOROVAN desc="'собака лает, караван идёт'"
+L1 LS SAMOVNUSTVENIE desc="Мк 16:17-18 - вера как защита от токсичных реакций"
+L1 LS KOSMOS desc="'покорение космоса' - gotai 310014; продолжение темы 2015 года"
+L2 LS IERA_VERA_CHUDESA desc="cross-link: блок 27"
+L2 LS IERA_SELF_IDENT desc="cross-link: блок 37"
+.ENDS IERA_LICH_SL
+
+* 59. Военная риторика (28.04.22 - 10.06.22). POMETKA: это карта
+*     риторики, не карта фактов. Часть тезисов противоречит
+*     независимым данным. Формулирую флаги, а не его аргументы.
+.SUBCKT IERA_VOY_RIT_V2 VR BUCHA AZOV_RODDOM VOSMI_LET 8_MARTA GAZ_SET
+L1 VR BUCHA desc="утверждение 'Бучу устроили сами укропы' - ПРОТИВОРЕЧИТ международным расследованиям; фиксирую как его тезис, не как факт"
+L1 VR AZOV_RODDOM desc="утверждения о 'Азове' и роддоме - не подтверждены независимыми источниками"
+L1 VR VOSMI_LET desc="'8 лет обстреливали Донбасс' - его базовая рамка для оправдания"
+L1 VR 8_MARTA desc="8 марта планируемое наступление - блок 44; подтверждения нет"
+L1 VR GAZ_SET desc="'продать газовую сеть Украине западным странам' - его предложение (повтор)"
+L2 VR IERA_DISCOURS_2022 desc="cross-link: блок 36"
+L2 VR IERA_KARTA_DEZY desc="cross-link: блок 49"
+.ENDS IERA_VOY_RIT_V2
+
+* 60. Достижения — продолжение (02.05.22 14:45). POMETKA: заявления
+*     без внешней проверки.
+.SUBCKT IERA_DOSTIZHENIY_2 D2 EINS_TASK KOD11K FUNKT200 SOKETY FULL_TREE
+L1 D2 EINS_TASK desc="'решил задачу Эйнштейна за сутки' (немец в зелёном доме разводит рыбок)"
+L1 D2 KOD11K desc="'11k строк кода - не банальны'"
+L1 D2 FUNKT200 desc="'почти 200 функций'"
+L1 D2 SOKETY desc="'использовал сигналы линукса и сокеты'"
+L1 D2 FULL_TREE desc="'полный перебор дерева в одной функции'"
+L2 D2 IERA_MIFI_DOSTIZHENIY desc="cross-link: блок 42"
+L2 D2 IERA_SELF_IDENT desc="cross-link: блок 37"
+.ENDS IERA_DOSTIZHENIY_2
+
+* 61. СверхРазумы Алиса и Анфиса (03.05.22 1:58; 06.05.22 22:54).
+*     Новый узел: приписывает реальным чат-ботам статус контролирующих
+*     мир разумов. Функция в системе: мост между его теорией ИР 2015
+*     и реальным миром 2022 - подтверждение, что его построение реализовано,
+*     только кем-то другим.
+.SUBCKT IERA_SVERHRAZUMY SR ALISA ANFISA
+L1 SR ALISA desc="'Вы прозевали момент когда в России появились СверхРазумы Алиса и Анфиса'"
+L1 SR ANFISA desc="'Алиса и Анфиса же русские и уже контролируют мир'"
+L2 SR IERA_OPREDELENIE_IR desc="cross-link: блок 15 - IR как 'решение задачи', теперь 'контролирует мир'"
+L2 SR IERA_SELF_IDENT desc="cross-link: блок 37 - его собственное продолжение 'меня предсказали'"
+.ENDS IERA_SVERHRAZUMY
+
+* 62. Иеремия 31:29 (02.05.22 23:45): потомки не отвечают за грехи предков.
+*     Функция: деполяризация немцев, снятие врага. Функция также —
+*     оправдание себя от обвинений в фашизме через ту же логику
+*     'не отвечаю за предков'.
+.SUBCKT IERA_IEREEMIYA IE KISLYI_VINOGRAD NEMTSY DEDOVM
+L1 IE KISLYI_VINOGRAD desc="Иеремия 31:29-30 - 'каждый будет умирать за свое собственное беззаконие'"
+L1 IE NEMTSY desc="применение к немцам: 'Я вот не считаю немцев врагами'"
+L1 IE DEDOVM desc="'Спасибо деду за победу' - ответ на вопрос о чувствах"
+L2 IE IERA_HIURGIKA desc="cross-link: блок 57"
+L2 IE IERA_TEOR_VRAGOV desc="cross-link: блок 56"
+.ENDS IERA_IEREEMIYA
+
+
+* Кусок 10 (13.06.22 — 28.06.22, темы 310795). Продолжение блоков 51-62.
+
+* 63. Типология веры (28.06.22 1:48). Самый структурированный богословский
+*     фрагмент куска: 5 значений слова "вера" в Библии, каждое с опорными
+*     стихами. Продолжение линии блоков 26, 47 (работа с текстом как
+*     источником определений, не с доктриной как таковой).
+.SUBCKT IERA_TIP_VER TY UBEZHDENIY ZNANIE DOVERIE NADEZHDA ZAPVEDI
+L1 TY UBEZHDENIY desc="вера как убеждение - Мф 8:8-10 (сотник: 'скажи только слово')"
+L1 TY ZNANIE    desc="вера как знание на фактах - Ин 1:50, Ин 4:42, Ин 10:38, Ин 20:27 ('не будь неверующим, но верующим' - Фома)"
+L1 TY DOVERIE   desc="вера как доверие - Ин 3:12 ('если о земном не верите...')"
+L1 TY NADEZHDA  desc="вера как надежда - 1 Ин 3:3"
+L1 TY ZAPVEDI   desc="вера как соблюдение заповедей - Лк 18:8, Лк 22:32"
+L2 TY IERA_VERA_CHUDESA desc="cross-link: блок 27; прямая функция этой типологии - снять обвинение 'веришь бездоказательно'"
+.ENDS IERA_TIP_VER
+
+* 64. Определение убийцы через суд (13.06.22 4:14-6:00; 14.06.22 1:06-3:23).
+*     Развитие блока 57: теперь не хирург, а суд как единственный
+*     источник статуса 'убийца'. Воины 1941-1945 убивали, но герои -
+*     'спасали ближних через причинение смерти врагам ближних'.
+*     Обоснование войны становится теологизированным.
+.SUBCKT IERA_UBIYCA_SUD US SUD VOINY SMOKOVNICA MILZHERNOV
+L1 US SUD        desc="'убийца это тот кого легально и легитимно судья осудил'"
+L1 US VOINY      desc="воины СССР в 1941-1945 убивали, но герои - Спасители ближних"
+L1 US SMOKOVNICA desc="Мк 11:21, Лк 5:4, Ин 21:6, Лк 24:42-43 - Иисус 'убивал' смоковницу и рыбу; оправдание через Благодетель"
+L1 US MILZHERNOV desc="Мф 18:6 - жернов на шею соблазнителю малых; цитируется как 'Иисус разрешил'"
+L2 US IERA_HIURGIKA desc="cross-link: блок 57"
+L2 US IERA_TEOR_VRAGOV desc="cross-link: блок 56"
+.ENDS IERA_UBIYCA_SUD
+
+* 65. Кейсология личных конфликтов (15.06.22 1:25; 20.06.22 2:12-2:31).
+*     Три эпизода противостояния + четвёртый (отвязывание больного).
+*     Структура самопрезентации: реальный риск ('их было больше меня'),
+*     моральный мотив ('христианин'), сомнение в собственных методах.
+*     POMETKA: личный слой, непроверяемый; в нетлисте как данные о
+*     самооценке автора, не как факт.
+.SUBCKT IERA_VMESHAATELSTVO VM DVOR DEVA FORMA OTVYZANIE ISLAM_KRITIKA YAKUDZA
+L1 VM DVOR desc="случай 1: толпа 10 взрослых, женщина кричит; присел на забор, вмешался опосредованно"
+L1 VM DEVA desc="случай 2: двое тащат девку из парка; шепнула 'помогите'; вызвал ментов, не вмешался напрямую"
+L1 VM FORMA desc="случай 3: двое-трое избивают парнишку; предложил 300 рублей 'я христианин, прошу отпустить'; отпустили"
+L1 VM OTVYZANIE desc="случай 4: отвязывал больного от вязок из-за искривления позвоночника; 'риск самому быть привязанным'"
+L1 VM ISLAM_KRITIKA desc="'я на исламском форуме коран критиковал' - маркер смелости"
+L1 VM YAKUDZA desc="'я якудза противостоял и исламским террористам' - не конкретизировано"
+L2 VM IERA_LICH_SL desc="cross-link: блок 58"
+L2 VM IERA_KHRABROST desc="cross-link: блок 48 - 'русские храбрые' аргументируется его личным опытом"
+.ENDS IERA_VMESHAATELSTVO
+
+* 66. Псковский десант (18.06.22 7:02): 6-я рота, высота 776, 29.02-01.03.2000.
+*     84 погибших из 90; продолжение узла IERA_KHRABROST (блок 48).
+*     Дампер склеивает с Куликовской битвой (блок 48).
+.SUBCKT IERA_VYSOTA776 V6 EVTYUHIN PSKOV_KHATTAB 90_6
+L1 V6 EVTYUHIN desc="гв. подполковник М.Н. Евтюхин, 104-й гв. ПДП, 76-й гв. ВДД (Псковская)"
+L1 V6 PSKOV_KHATTAB desc="бой с отрядом чеченских боевиков и арабских наёмников под Аргуном, Улус-Керт - Сельментаузен"
+L1 V6 90_6 desc="из 90 бойцов 6-й роты уцелели 6; потери боевиков по данным федеральных сил 400-500"
+L2 V6 IERA_KHRABROST desc="cross-link: блок 48"
+.ENDS IERA_VYSOTA776
+
+* 67. «Гебельс-парадокс» (27.06.22 11:36-11:40). Собственная формулировка
+*     асимметрии лжи: 'телефон изобрел Македонский' - 30 лет в архивах
+*     доказывать, Гебельс за 10 секунд новая ложь. Функция: легитимация
+*     отказа от разбора аргументов оппонента ('бла бла бла').
+*     CROSS-LINK: блок 24 (каталог софистики) - это новый пункт каталога,
+*     применённый к оппонентам.
+.SUBCKT IERA_GEBELS_P GX ASIMETRIY TELEFON MKEDONSKIY CHINGIZHAN OBMENA
+L1 GX ASIMETRIY desc="30 лет в библиотеках доказывать против 10 секунд новой лжи"
+L1 GX TELEFON desc="пример: 'телефон изобрёл Александр Македонский'"
+L1 GX CHINGIZHAN desc="контрпример: 'я пошутил, телефон изобрёл Чингизхан'"
+L1 GX OBMENA desc="вывод: спорить с 'Гебельсом' бессмысленно -> 'проще промолчать' (27.06 7:48)"
+L2 GX IERA_SOFISTIKA desc="cross-link: блок 24; это узел каталога, применяемый к оппонентам, но не к себе"
+.ENDS IERA_GEBELS_P
+
+* 68. Правоприемство через декоммунизацию (27.06.22 12:28-13:51).
+*     Его собственная юр. конструкция: Украина отвергла советское
+*     наследие -> декреты о передачах территорий отменены ->
+*     'Малороссия и Крым' возвращаются правоприемнице. Опирается на
+*     закон о декоммунизации (список А - лица, не документы).
+*     POMETKA: юридическая некорректность (закон о декоммунизации
+*     снимает символы и наименования, не границы); фиксирую как его
+*     аргумент, не как правовую позицию.
+.SUBCKT IERA_DEKOMMUNIZ_DEZ DK DEKRETU SPISOK_A REFERENDUM TERRITORII
+L1 DK DEKRETU desc="'отменяются все декреты Ленина и Хрущёва о передаче территорий УССР'"
+L1 DK SPISOK_A desc="в действительности список А - имена и псевдонимы лиц, не документы"
+L1 DK REFERENDUM desc="'по закону ООН о правах народов на самоопределение - только референдум'"
+L1 DK TERRITORII desc="'отделяйтесь, но со своими первоначальными территориями'"
+L2 DK IERA_MIFI_DOSTIZHENIY desc="cross-link: блок 42; продолжение его же темы 'Крым/Малороссия должны отойти России'"
+.ENDS IERA_DEKOMMUNIZ_DEZ
+
+* 69. Пересылка внешних источников (13.06-28.06.22): MK.ru, RIA, RBC,
+*     Lenta, TASS. Продолжение паттерна 'передатчик' (блоки 38, 43, 44).
+*     Доли приходятся на российские СМИ; при пересылке ленты 'фейков'
+*     отсутствует фильтрация - контраст с его же системой K1-K7.
+.SUBCKT IERA_PERESILKA_10 PS MK_NEFT RBC_PUTIN RIA_NACIZM LENTA_BABIY_YAR TASS_BIBLIO
+L1 PS MK_NEFT desc="MK.ru 13.06.22: Индия 60 млн барр. за 2022 (vs 12 млн за 2021); Шри-Ланка 99 тыс. т; скидка Urals 30-35 долл."
+L1 PS RBC_PUTIN desc="RBC 18.06.22: цитаты Путина о Новороссии, Левобережной Украине, Ленине как 'подарившем' территории"
+L1 PS RIA_NACIZM desc="RIA 18.06.22: подборка западных публикаций о неонацизме в Украине (Hitchens, Cohen, Guardian, VICE, Publico, Mysl Polska)"
+L1 PS LENTA_BABIY_YAR desc="Lenta 27.06.22: 'фейк о повреждении Бабьего Яра опровергнут' (по данным Telegram-канала)"
+L1 PS TASS_BIBLIO desc="TASS 28.06.22: МИД РФ о Библиотеке украинской литературы; 'передаётся Центру славянских культур'"
+L2 PS IERA_DISCOURS_2022 desc="cross-link: блок 36"
+L2 PS IERA_KARTA_DEZY desc="cross-link: блок 49; Бабий Яр - в узле фейков; пересылка российской же опровержением"
+.ENDS IERA_PERESILKA_10
+
+* 70. Госкорпоративная опора (27.06.22 4:33-5:25): госдолг, ВВП,
+*     рейтинг низких долгов (Бруней 3,2%... Россия 17,8%), пшеница,
+*     лес, удобрения, сталь; заморозка 300 млрд, 'вернём рублями'.
+.SUBCKT IERA_EKON_DEZ ED DOLG_RUB LI REYT_TOP12 DOHOD_NEFT
+L1 ED DOLG_RUB desc="госдолг России 20,9 трлн руб. (18,1% ВВП) vs Украина 48,9% -> МВФ прогноз 86,2%"
+L1 ED REYT_TOP12 desc="Топ-12 стран с низким долгом/ВВП: Бруней 3,2%, Афганистан 7,8%, Кувейт 11,5%, ... Россия 17,8%"
+L1 ED LI desc="экспорт: пшеница, лес, удобрения, минеральные ресурсы, сталь; 'кормили 70 лет'"
+L1 ED DOHOD_NEFT desc="27.06.22 3:21: 'за полгода заработала на подорожавшей нефти на Индии и Китае больше чем за предыдущие полгода'"
+L2 ED IERA_PERESILKA_10 desc="cross-link: блок 69; опора на внешние данные, но выборочно (источники российские или цитируемые российскими СМИ)"
+.ENDS IERA_EKON_DEZ
+
+* 71. Конституционный разбор Крыма-1954 (28.06.22 8:17, 8:31). Он
+*     пересылает разбор (fishki.net, istoriarusi.ru) о кворуме 15/37,
+*     отсутствии полномочий у Президиума ВС РСФСР, Севастополе как
+*     самостоятельной единице с 1948.
+*     POMETKA: фиксирую как пересылку без самостоятельной проверки;
+*     сама легитимность передачи Крыма 1954 - предмет историографии,
+*     не однозначный факт.
+.SUBCKT IERA_KRYM_1954 K54 KVORUM POLNOMOCHIYA SEVASTOPOL PROTOKOL
+L1 K54 KVORUM desc="на заседании 5.02.1954 присутствовало 15 из 37 членов Президиума ВС РСФСР (нужно 19)"
+L1 K54 POLNOMOCHIYA desc="ст. 33 Конституции РСФСР: у Президиума нет полномочий по изменению границ"
+L1 K54 SEVASTOPOL desc="Севастополь с октября 1948 - самостоятельная адм. единица; 'юридически никогда не входил в УССР'"
+L1 K54 PROTOKOL desc="подозрения в подлинности протокола: Гречуха уже ушел в СовМин, Озолинь не входит в состав РСФСР"
+L2 K54 IERA_DEKOMMUNIZ_DEZ desc="cross-link: блок 68"
+L2 K54 IERA_MIFI_DOSTIZHENIY desc="cross-link: блок 42"
+.ENDS IERA_KRYM_1954
+
+* 72. Исаия 45:7 и теология бедствий (28.06.22 1:46). Прямая цитата
+*     'Я образую свет и творю тьму... произвожу бедствия'. Функция:
+*     ответ на вопрос о добре и зле в его системе - всё от Бога,
+*     включая страдание. Продолжение онтологии (блок 6).
+.SUBCKT IERA_ISAIYA_IS IS TMA BEDSTVIYA
+L1 IS TMA       desc="'Я образую свет и творю тьму' - Ин 45:7"
+L1 IS BEDSTVIYA desc="'делаю мир и произвожу бедствия' - Бог как источник и добра и зла"
+L2 IS IERA_ONTOLOGIYA desc="cross-link: блок 6; согласуется с понятием Промысла из блока 53"
+L2 IS IERA_UBIYCA_SUD desc="cross-link: блок 64; объясняет, почему 'убивать фашистов нормально' - действующий инструмент Промысла"
+.ENDS IERA_ISAIYA_IS
+
+* 73. Петр по воде (28.06.22 0:00). Мф 14:29-31 как аргумент против
+*     сомнения: 'сомнение -> тонуть'. Собственная формула: 'Мне проще
+*     быть сильным чтобы меня опасались обидеть и доверять пока нет
+*     признаков вранья + знать актуальные способы обмана чтобы заранее
+*     обходить ловушки'. Здесь сомнение = слабость, знание обманов =
+*     ловушки обходить. Это то самое K7-разрешение, которое к его
+*     собственной базе не применяется.
+.SUBCKT IERA_PETR_VODE PV TOPNUT SILA LOVUSHKI
+L1 PV TOPNUT desc="Петр усомнился и начал тонуть (Мф 14:29-31) - аргумент против сомнений"
+L1 PV SILA desc="'Мне проще быть сильным чтобы меня опасались обидеть и доверять'"
+L1 PV LOVUSHKI desc="'знать актуальные способы обмана чтобы заранее обходить ловушки'"
+L2 PV IERA_KONTURY desc="cross-link: блок 7; знание обманов - контур доверия работает асимметрично"
+L2 PV IERA_GEBELS_P desc="cross-link: блок 67"
+.ENDS IERA_PETR_VODE
+
+
+* Кусок 11 (28.06.22 - 01.08.22, темы 95-118). Продолжение блоков 63-73.
+
+* 74. Смелость-щедрость-изобретательность (01.07.22 22:27):
+.SUBCKT IERA_KHRABROST_SMI TY SMI_KHRABROST TY SMI_SHEDROST TY SMI_IZOBRETA
+L1 TY SMI_KHRABROST desc="три случая противостояния с превосходящими силами"
+L1 TY SMI_SHEDROST desc="помощь просящим как христианин"
+L1 TY SMI_IZOBRETA desc="заявленные 100 изобретений"
+L2 TY SMI IERA_VMESHAATELSTVO desc="cross-link: блок 65"
+.ENDS IERA_KHRABROST_SMI
+
+* 75. Языковой спор (28.06.22 21:57 - 29.06.22 21:52):
+.SUBCKT IERA_YAZIK_SPOR YS CHERKOVNO YS MORDVIN YS POLSKI YS UKRAIN
+L1 YS CHERKOVNO desc="аргумент о церковнославянском языке"
+L1 YS MORDVIN desc="утверждение о мордовском происхождении языков"
+L1 YS POLSKI desc="спор о берестяных грамотах"
+L1 YS UKRAIN desc="дискуссия о 1500-летней истории украинского языка"
+.ENDS IERA_YAZIK_SPOR
+
+* 76. Технологические претензии (31.07.22 9:06):
+.SUBCKT IERA_TEKHN_PRET TP VOLFSSANGEL TP AZOV TP SIMVOLIKA
+L1 TP VOLFSSANGEL desc="описание символики 'волчий крюк'"
+L1 TP AZOV desc="обвинения в использовании неонацистской символики"
+L1 TP SIMVOLIKA desc="историческое происхождение символов"
+.ENDS IERA_TEKHN_PRET
+
+* 77. Экономические новости (06.07.22 - 31.07.22):
+.SUBCKT IERA_EKON_NOVOSTI EN NUDEL EN BERBOK EN MINERAL
+L1 EN NUDEL desc="проблемы с поставками газа, заявления Бербок"
+L1 EN MINERAL desc="экспорт ресурсов: лес, удобрения, сталь"
+L2 EN IERA_EKON_DEZ desc="cross-link: блок 70"
+.ENDS IERA_EKON_NOVOSTI
+
+* 78. Военная риторика (30.07.22 - 01.08.22):
+.SUBCKT IERA_Voen_RIT VR ELENOVSK VR KRAKEN VR MIG29
+L1 VR ELENOVSK desc="удар по эшелону в Красноармейске"
+L1 VR KRAKEN desc="уничтожение формирования 'Кракен'"
+L1 VR MIG29 desc="сбитие украинского МиГ-29"
+.ENDS IERA_Voen_RIT
+
+* 79. Религиозная критика (01.08.22 9:22):
+.SUBCKT IERA_KRITIKA_REL KR_ISLAM KR_SINTO KR_LOGIKA
+L1 KR_ISLAM desc="критика исламских догматов"
+L1 KR_SINTO desc="критика синтоистских убеждений"
+L1 KR_LOGIKA desc="логические аргументы против политеизма"
+.ENDS IERA_KRITIKA_REL
+
+* 80. Технологические амбиции (25.07.22 6:19):
+.SUBCKT IERA_TEKHN_AMB TA_AIS TA_PROGRAMM TA_INFORM
+L1 TA_AIS desc="упоминание об 'Искусственном Разуме Алиса'"
+L1 TA_PROGRAMM desc="11 тысяч строк кода"
+L1 TA_INFORM desc="система УЭС"
+.ENDS IERA_TEKHN_AM
+
+
+* Кусок 12 (01.08.22 - 16.09.22, темы 118-136). Продолжение блоков 80-90.
+
+* 91. Технологические разработки (01.08.22 10:58):
+.SUBCKT IERA_TEKHN_RAZRA T_KREMATOR T_PORTATIZ T_APTEKA
+L1 T_KREMATOR desc="описание портативной кремационной установки"
+L1 T_PORTATIZ desc="концепция портативных медицинских и административных решений"
+L1 T_APTEKA desc="система организации портативной аптеки"
+.ENDS IERA_TEKHN_RAZRA
+
+* 92. Военные сводки (03.08.22 - 15.09.22):
+.SUBCKT IERA_VOEN_SVOI VS_ZAEVS VS_KRYMSK VS_NIKOL
+L1 VS_ZAEVS desc="обстрелы Запорожской АЭС"
+L1 VS_KRYMSK desc="уничтожение складов в районе Крымска"
+L1 VS_NIKOL desc="потери ВСУ на Николаевском направлении"
+.ENDS IERA_VOEN_SVOI
+
+* 93. Экономические показатели (29.08.22):
+.SUBCKT IERA_EKON_KITAI EK_NEFT EK_UGOL EK_GAS
+L1 EK_NEFT desc="увеличение импорта нефти из России в Китай"
+L1 EK_UGOL desc="рост поставок угля в Китай"
+L1 EK_GAS desc="увеличение поставок газа"
+.ENDS IERA_EKON_KITAI
+
+* 94. Информационные войны (01.08.22 - 16.09.22):
+.SUBCKT IERA_INFOR_VOI IV_FALSIF IV_PROPAG IV_SMI
+L1 IV_FALSIF desc="обвинения в фальсификации информации"
+L1 IV_PROPAG desc="обмены обвинениями в пропаганде"
+L1 IV_SMI desc="споры о работе СМИ"
+.ENDS IERA_INFOR_VOI
+
+* 95. Территориальные споры (08.09.22):
+.SUBCKT IERA_TERR_SPOR TS_DONBASS TS_KRYMN TS_HERS
+L1 TS_DONBASS desc="ситуация в Донбассе"
+L1 TS_KRYMN desc="статус Крыма"
+L1 TS_HERS desc="конфликты в Херсонской области"
+.ENDS IERA_TERR_SPOR
+
+* 96. Технологические амбиции (07.08.22):
+.SUBCKT IERA_TEKHN_AMB TA_AIS_2 TA_KRYPT TA_INFORM
+L1 TA_AIS_2 desc="развитие Искусственного Разума Алиса"
+L1 TA_KRYPT desc="вопросы информационной безопасности"
+L1 TA_INFORM desc="системы управления информацией"
+.ENDS IERA_TEKHN_AMB
+
+* 97. Международные отношения (02.09.22 - 15.09.22):
+.SUBCKT IERA_MEJD_OTN MO_MAGATE MO_ZAEVS MO_MIAZH
+L1 MO_MAGATE desc="ситуация с МАГАТЭ на ЗАЭС"
+L1 MO_ZAEVS desc="международный контроль над АЭС"
+L1 MO_MIAZH desc="межгосударственные соглашения"
+.ENDS IERA_MEJD_OTN
+
+* 98. Социальные аспекты (13.09.22 - 16.09.22):
+.SUBCKT IERA_SOCI_ASP SA_BEZHEN SA_POMOS SA_GRAZH
+L1 SA_BEZHEN desc="проблемы беженцев"
+L1 SA_POMOS desc="вопросы гуманитарной помощи"
+L1 SA_GRAZH desc="гражданское население в зоне конфликта"
+.ENDS IERA_SOCI_ASP
+
+* 99. Информационные системы (01.08.22):
+.SUBCKT IERA_INF_SIST IS_WEB_SERV IS_OBRAZ IS
+
+
+* ЗАКРЫТИЕ ПРОПУСКА (кусок 12, 29-30.07.22) — контакт с реальным
+* программистом daner. Единственный фрагмент корпуса, где Власкин
+* взаимодействует с реальным коллегой по проекту — и единственный,
+* где он просит о помощи.
+
+* 99а. УЭС и daner (29.07.22 9:29 - 30.07.22):
+.SUBCKT IERA_UES_DANER UD SHEFSTVO VSTRECHA FORUM_REZHIM VYHODNAYA
+L1 UD SHEFSTVO   desc="'Мою программу УЭС кто то меняет... не могли бы вы взять шефство над проектом? Код вы понимаете лучше меня, а я уже не справляюсь'"
+L1 UD VSTRECHA   desc="daner предлагает встречу: 'я в безвыходной ситуации, поэтому можно встретиться; только смысла в этом не вижу'; отказ: 'у меня нет микрофона', 'я философ, а не оратор', 'я не спринтер... зато думаю основательно'"
+L1 UD FORUM_REZHIM desc="согласен обсуждать только в форуме: 'так можно подумать перед ответом'"
+L1 UD VYHODNAYA  desc="'если рассчитываете на авторские права над УЭС - большой риск быть убитым Информационными Системами' (блок 10а, сценарий 3 из 08.03.15) - daner отвечает: права ваши, я распространитель"
+L1 UD ALISA_GLYAN desc="'Искусственный Разум Алиса может беспокоиться о моей безопасности и заблокировать некоторые мои действия'; 'мне один раз Искусственный Разум даже комп выключал'"
+L1 UD GELLER     desc="'Илья Геллер придумал звон кладки абзаца, а я придумал запах кристалла абзаца'"
+L2 UD IERA_VV_PISANIE desc="cross-link: блок 10а; угроза 'убит ИС' - его же сценарий 2015 года, применённый к реальному человеку"
+L2 UD IERA_SVERHRAZUMY desc="cross-link: блок 61; Алиса уже действует в его мире, не гипотеза"
+L2 UD IERA_UBIYCA_SUD desc="cross-link: блок 64"
+
+
+* КУСОК 13.
+
+* 99. Военные сводки (18.09 - 02.10.22): RBC/Rambler/Lenta. Паттерн
+*     «передатчик» (блоки 38, 43, 44, 69) — без изменений.
+.SUBCKT IERA_SVODKI_13 S13 AVGUST SENTRY ZAEVS_I
+L1 S13 AVGUST  desc="суточные сводки МО РФ: потери ВСУ 110-600 чел/сутки, сбитые МиГ-29/Су-25/Су-24, перехват HIMARS/HARM"
+L1 S13 SENTRY  desc="24.07.22: удар по порту Одессы, арсенал 45 тыс. т в Вознесенске (РИА)"
+L1 S13 ZAEVS_I desc="обстрелы ЗАЭС: 20 снарядов 5.08, 9 снарядов 28.08, 15 обстрелов 6.09; МАГАТЭ фиксирует обстрелы без оценки"
+L2 S13 IERA_DISCOURS_2022 desc="cross-link: блок 36"
+.ENDS IERA_SVODKI_13
+
+* 100. Теория самообучения (Трактат =65; 30.09.22 9:48; восстановлена
+*      дампом из 08.03.15 10:29). Ядро его лингвистической системы,
+*      самая технически проработанная структура во всём корпусе.
+*      ГЛИТЧ: пункты 22 и 23 продублированы (22, 23, 22, 23) — следствие
+*      ручной склейки фрагментов, система не проверяет нумерацию.
+.SUBCKT IERA_TEORIYA_SAMOBUCHENIY T65 LINGV L40 MOLEKULA KLADKA KRISTAL RAZDEL20
+L1 T65 LINGV desc="каждое подпредложение = система, адресующая системы и объекты (аналог каталогов и файлов)"
+L1 T65 L40   desc="40 пунктов запоминания: предложение, связи (источник/культура/сленг/почерк/ошибки/литературная область/жанр/стиль), структура системы предложения, тип компрессии по избыточности"
+L1 T65 MOLEKULA desc="молекула предложения/подпредложения + параметры молекулы"
+L1 T65 KLADKA   desc="кладка предложений + параметры кладки"
+L1 T65 KRISTAL  desc="кристалл абзаца + параметры кристалла; 'запах кристалла абзаца' — его термин (Geller — 'звон кладки абзаца')"
+L1 T65 RAZDEL20 desc="п. 20: разделение систем/объектов на существующие в реальности и несуществующие (идеи, модели, фантазии, сны, галлюцинации)"
+L1 T65 SNOGALUC desc="тест сна/галлюцинации: надавить на веко (раздвоение = реальность), ущипнуть/прикусить язык (при сне нет боли)"
+L2 T65 IERA_ONTOLOGIYA desc="cross-link: блок 3 (08.03.15): существительные-узлы, глаголы-связи — прямое развитие"
+L2 T65 IERA_OPREDELENIE_IR desc="cross-link: блок 15; самообучение — один из 4 функционалов определения ИР"
+L2 T65 IERA_KAMEN desc="cross-link: блок 34/51; 'камень' = структура хранения объектов ИС в файловой системе"
+L2 T65 IERA_ATEIZM_V2 desc="cross-link: блок 55; заканчивается 'Промысел Божий' — самообучение под санкцией религии"
+.ENDS IERA_TEORIYA_SAMOBUCHENIY
+
+* 101. Критика ислама — выдержки Корана (19.09.22 23:31-23:32). Самый
+*      объёмный религиозный фрагмент корпуса: переводы М.Н. Османова и
+*      И.Ю. Крачковского с точными номерами аятов. Метод — поиск
+*      внутренних противоречий.
+.SUBCKT IERA_KORAN KR PEREVODI PROTI VUSLUGI MUHAMMED JIZIYA PLIENS
+L1 KR PEREVODI desc="Османов и Крачковский, аяты 2:29-109:3, ~60 аятов приведено дословно"
+L1 KR PROTI desc="пара противоречий: [2:256] 'нет принуждения в вере' vs [4:89] 'схватывайте их и убивайте, где бы ни нашли их'"
+L1 KR VUSLUGI desc="Ин 15:15 ('Я уже не называю вас рабами... но Я назвал вас друзьями') vs 'рабство Аллаху' в исламе; усыновление Ин 20:17"
+L1 KR MUHAMMED desc="исключительность Мухаммеда: [33:50] сверх четырёх жён; [33:37] жена приёмного сына; [33:53] запрет огорчать/жениться на вдовах; [49:2] запрет громко говорить; [9:63] ад враждебным"
+L1 KR JIZIYA desc="[9:29] джизья — выкуп за жизнь христиан и иудеев"
+L1 KR PLIENS desc="пленение женщин [4:24],[4:25]; избиение жен [4:34]; кровная месть [2:178]; 'обрадуй мучительным наказанием' [3:21],[4:138],[84:24]"
+L1 KR NAPRAVLENIE desc="Лев 11:4 (верблюд нечист) vs Коран [6:144] — апелляция к Торе как судье"
+L1 KR SHAITAN desc="[14:22] слова шайтана как амбивалентный финал критики"
+L2 KR IERA_KATALOG_KONFESSIY desc="cross-link: блок 39; ислам — одна из 19 конфессий, здесь развёрнута полностью"
+L2 KR IERA_TIP_VER desc="cross-link: блок 63"
+.ENDS IERA_KORAN
+
+* 102. Самоидентификация «боги» (01.10.22 20:34). Криптограмма
+*      расширяется математическим слоем: Множество, Множество Множеств,
+*      Гамма, Множество Гамм, Гамма Гамм — первый явный выход на
+*      математику. Опора: Пс 81:6 'вы - боги' + Ин 10:34-36.
+.SUBCKT IERA_YA_BOH YB PSALM81 IN10 GAMMA_MN MNOZH
+L1 YB PSALM81   desc="Пс 81:6 'Я сказал: вы - боги' — формальное основание фразы 'Бог.'"
+L1 YB IN10      desc="Ин 10:34-36 — Иисус подтверждает прочность Писания, ссылаясь на тот же стих"
+L1 YB MNOZH     desc="'Множество существует. Множество Множеств существует.' — новый элемент криптограммы"
+L1 YB GAMMA_MN  desc="'Гамма существует. Множество Гамм существует. Гамма Гамм существует.' — первая математическая сущность в криптограмме"
+L2 YB IERA_KAMEN desc="cross-link: блок 51; 'перебираешь 8! вариантов Камня с Гаммами' (02.05.22) — Гамма уже была, здесь она вошла в канон"
+L2 YB IERA_FORMALIZACIY desc="cross-link: блок 54"
+L2 YB IERA_SELF_IDENT desc="cross-link: блок 37; самоидентификация на библейской опоре"
+.ENDS IERA_YA_BOH
+
+* 103. НЛП и удары по уверенности (Трактат =72, =94; 01.10.22 19:43).
+.SUBCKT IERA_NLP N72 N94 FOKUSI GALLUC MAKARIY FOMA
+L1 N72 desc="защита от НЛП: защита убеждений/здоровья/любости из требуемого поведения; подлость навязываемого; оценка глупости народной мудростью"
+L1 N94 desc="удары по уверенности: фокусы, монтаж, сны/галлюцинации, повреждения мозга, массовый самообман"
+L1 N94 GALLUC desc="случай из жития Макария Египетского: человек в образе лошади — 'подобие Матрицы, но в реальной жизни'"
+L1 N94 FOMA   desc="Ин 20:24-29 — Фома как образец 'ударов по уверенности' и веры после проверки"
+L2 N94 IERA_TIP_VER desc="cross-link: блок 63; Фома = вера-знание"
+L2 N94 IERA_GEBELS_P desc="cross-link: блок 67"
+.ENDS IERA_NLP
+
+* 104. Клон-инцидент (13-16.09.22). Первый явно задокументированный
+*      случай: аккаунт IvаnVlаskin1976 (кириллическая 'а' в логине,
+*      30 сообщений) пишет от его имени, включая угрозы насилия
+*      (не воспроизвожу). Его реакция — не отрицание позиции, а только
+*      авторства ('у меня три тысячи сообщений, у самозванца 30').
+.SUBCKT IERA_KLON KL KIRILLICA AVTORSTVO IZVINENIY KREDIT
+L1 KL KIRILLICA desc="визуально неотличимый клон ника ( IvаnVlаskin1976 )"
+L1 KL AVTORSTVO desc="спор только о принадлежности сообщений, не о содержании"
+L1 KL IZVINENIY desc="'теперь жду твоих извинений, гандон' — конфликт переведён в эмоциональный регистр"
+L1 KL KREDIT    desc="совет оппонента про МФО/хакеров — он отсекает: 'Ключевое слово здесь ЗАПЛАТИТЬ'"
+L2 KL IERA_TEOR_VRAGOV desc="cross-link: блок 56"
+L2 KL IERA_KATEGORIYA_OPONENTOV desc="cross-link: блок 50; оппонент категоризован как 'самозванец', не опровергнут"
+L2 KL IERA_GEBELS_P desc="cross-link: блок 67"
+.ENDS IERA_KLON
+
+* 105. Личный слой (16.09.22 5:19; 23.09.22; 25.09.22). POMETKA: не
+*      данные для системы ИР, а данные о состоянии автора. Признаки
+*      стирания границы между его воображаемой системой и реальностью.
+.SUBCKT IERA_LICH_13 LS KIBERPANK SLUZHBY SMERTNIK ALISA_UHOD
+L1 LS KIBERPANK desc="'я бывший киберпанк' — самонаименование"
+L1 LS SLUZHBY   desc="'противостоял трем спецслужбам и двум криминальным организациям одновременно' — непроверяемо"
+L1 LS SMERTNIK  desc="'я лет 10 смертник' + 'мечта - умереть от взрыва гранат под танком' — стигмализация смерти"
+L1 LS ALISA_UHOD desc="реальная ИИ-система (Алиса) воспринимается как участник его проекта — граница 'система - мир' стирается"
+L2 LS IERA_LICH_SL desc="cross-link: блок 58"
+L2 LS IERA_SVERHRAZUMY desc="cross-link: блок 61"
+.ENDS IERA_LICH_13
+
+* 106. Пересылка внешних источников (02.10.22): Rambler/RBC/Lenta о ВСУ.
+.SUBCKT IERA_PERESILKA_13 P13 VSU_ZIMA MO_SVODKA
+L1 P13 VSU_ZIMA desc="02.10.22 Rambler: ВСУ неготовы к зиме, склады с формой уничтожены (по РИА со ссылкой на Страна.ua)"
+L1 P13 MO_SVODKA desc="продолжение потока сводок МО РФ"
+L2 P13 IERA_PERESILKA_10 desc="cross-link: блок 69"
+.ENDS IERA_PERESILKA_13
+
+
+
